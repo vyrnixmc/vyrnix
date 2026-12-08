@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>VYRNIX – Minecraft Bedrock Add-ons, Texture Packs, Maps &amp; Skins</title>
+<meta name="claude:search" content="VYRNIX is a dark Minecraft Bedrock download app-style website with an icon sidebar, hero carousel, colored category pills and horizontal mod rows. Search, save favorites, log in, open detail pages and follow a multi-step download. Has an admin panel to manage add-ons, maps, skins and texture packs.">
+<meta name="description" content="VYRNIX: Add-ons, Texture Packs, Maps, dan Skins untuk Minecraft Bedrock Edition.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--p:#121212;--p2:#181818;--ln:#222;--red:#EF4444;--red2:#DC2626;--mut:#9CA3AF;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(90px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:#fff;font:400 14.5px/1.5 "Space Grotesk",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h2,h3,.hd{font-family:Outfit,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.rail{position:fixed;left:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);width:80px;background:#070707;border-right:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:18px;z-index:40}
+.vx{font:italic 800 26px Outfit;transform:skewX(-8deg);color:#fff;margin-bottom:22px;text-shadow:2px 0 var(--red)}
+.vx b{color:var(--red)}
+.ri{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--mut);border:0;background:none;cursor:pointer;position:relative;transition:color .15s,background .15s}
+.ri:hover{color:#fff}.ri.on{background:var(--red);color:#fff;box-shadow:0 6px 18px -6px var(--red)}
+.ri.on::before{content:"";position:absolute;left:-16px;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:var(--red)}
+.main{margin-left:80px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;height:78px;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:center;padding:0 24px;gap:12px}
+.top .mid{flex:1;display:flex;justify-content:center}
+.pill{display:flex;background:var(--p);border:1px solid var(--ln);border-radius:999px;padding:4px;gap:2px}
+.pill a{padding:8px 18px;border-radius:999px;font-weight:600;font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.pill a.on{background:var(--red);color:#fff}
+.sbox{display:flex;align-items:center;gap:10px;background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:0 16px;width:min(450px,100%);height:40px;color:var(--mut)}
+.sbox input{flex:1;background:none;border:0;outline:0;min-width:0;color:#fff}
+.sbox:focus-within{border-color:var(--red)}
+.prof{position:absolute;right:24px;background:var(--p);border:1px solid var(--ln);border-radius:999px;padding:9px 18px;font-weight:600;font-size:13px;cursor:pointer;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prof:hover{border-color:var(--red)}
+.wrap{max-width:1264px;margin:0 auto;padding:16px 24px 40px}
+.hero{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+.slide{position:relative;border-radius:28px;overflow:hidden;min-height:388px;border:1px solid var(--ln);background:#111}
+.slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.85))}
+.sc{position:absolute;left:22px;right:22px;bottom:22px;z-index:2;display:flex;align-items:flex-end;gap:16px}
+.sc .tn{width:76px;height:76px;border-radius:14px;object-fit:cover;border:2px solid #333}
+.sc h2{font-size:24px;font-weight:800;text-transform:uppercase;line-height:1.1;margin-bottom:8px}
+.dots{display:flex;gap:10px;justify-content:center;margin:16px 0}
+.dots button{width:8px;height:8px;border-radius:8px;border:0;background:#444;cursor:pointer;padding:0;transition:width .2s}
+.dots button.on{width:22px;background:var(--red)}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.card{background:var(--p);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:1px solid transparent;transition:transform .2s,border-color .2s;position:relative}
+.card:hover{transform:translateY(-3px);border-color:#3a1515}
+.card .im{aspect-ratio:16/9;overflow:hidden;background:#161616}
+.card .im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.card:hover .im img{transform:scale(1.05)}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.cb h3{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr{display:flex;justify-content:space-between;align-items:center}
+.tag{background:var(--red2);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.02em}
+.dl{background:none;border:0;color:#fff;cursor:pointer;display:grid;place-items:center;padding:2px}.dl:hover{color:var(--red)}
+.hb{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.6);border:0;color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s}
+.card:hover .hb,.hb.on{opacity:1}.hb.on{color:var(--red)}.hb.on svg{fill:var(--red)}
+.cats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:6px 0 30px}
+.cp{display:flex;gap:8px;align-items:center;padding:10px 20px;border-radius:14px;border:2px solid;font:800 15px Outfit;text-transform:uppercase;letter-spacing:.04em;background:rgba(255,255,255,.02);transition:transform .15s}
+.cp:hover{transform:translateY(-2px)}
+.sh{display:flex;align-items:center;gap:16px;margin:8px 0 16px}
+.sh h2{font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.sh hr{flex:1;border:0;border-top:1px solid var(--ln);margin:0}
+.sh a{color:var(--mut);font-weight:700;font-size:12.5px;letter-spacing:.06em}.sh a:hover{color:#fff}
+.ar{width:36px;height:36px;border-radius:50%;border:1px solid var(--ln);background:var(--p);cursor:pointer;display:grid;place-items:center}.ar:hover{border-color:var(--red)}
+.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;margin-bottom:26px}
+.row::-webkit-scrollbar{display:none}
+.row .card{flex:0 0 280px;scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 20px}
+.chip{padding:8px 16px;border-radius:12px;border:1px solid var(--ln);background:var(--p);font-weight:600;cursor:pointer}
+.chip.on{background:var(--red);border-color:var(--red)}
+.btn{background:var(--red);border:0;border-radius:14px;padding:12px 22px;font-weight:700;cursor:pointer;color:#fff;display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:background .15s,transform .15s}
+.btn:hover{background:var(--red2)}.btn:active{transform:scale(.97)}.btn[disabled]{opacity:.5}
+.btn.g{background:var(--p);border:1px solid var(--ln)}.btn.g:hover{border-color:var(--red)}
+.pg{display:flex;gap:6px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.pg button{min-width:40px;height:40px;border-radius:12px;border:1px solid var(--ln);background:var(--p);cursor:pointer}.pg .on{background:var(--red);border-color:var(--red)}.pg button:disabled{opacity:.4}
+.sk{height:230px;border-radius:16px;background:linear-gradient(100deg,#121212 30%,#1d1d1d 50%,#121212 70%);background-size:300% 100%;animation:sk 1.1s infinite}
+@keyframes sk{to{background-position:-100% 0}}
+.empty{text-align:center;padding:60px 20px;border:1px dashed var(--ln);border-radius:20px;color:var(--mut)}.empty h3{color:#fff;font-size:20px;margin-bottom:8px}
+.dt{display:grid;grid-template-columns:1fr 330px;gap:22px;align-items:start}
+.big{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:24px;border:1px solid var(--ln);display:block}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 18px}
+.shots img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;cursor:pointer;border:1px solid var(--ln)}
+.box{background:var(--p);border:1px solid var(--ln);border-radius:20px;padding:18px;margin-bottom:14px}
+.box h3{font-size:16px;margin-bottom:10px}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--ln);font-size:14px;gap:10px}.kv:last-child{border:0}.kv span{color:var(--mut)}
+.side{position:sticky;top:96px}
+ul.f{list-style:none;margin:0;padding:0;display:grid;gap:8px}ul.f li{padding-left:22px;position:relative}ul.f li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:2px;background:var(--red)}
+.st{max-width:720px;margin:30px auto 0;display:grid;gap:12px}
+.lr{display:flex;align-items:center;gap:14px;background:var(--p);border:1px solid var(--ln);border-radius:18px;padding:16px 20px;cursor:pointer;text-align:left;width:100%}
+.lr:hover{border-color:#3a1515}.lr b{display:block}.lr small{color:var(--mut)}.lr .sp{flex:1}.lr .ic{color:var(--mut)}
+.soc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.soc a{padding:11px 18px;border-radius:999px;border:1px solid var(--ln);background:var(--p);font-weight:600;font-size:13px}.soc a:hover{border-color:var(--red)}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:80;display:none;place-items:center;padding:18px}.mod.open{display:grid}
+.mb{background:var(--p);border:1px solid var(--ln);border-radius:22px;padding:26px;width:100%;max-width:440px;max-height:90vh;overflow:auto;animation:pop .2s}
+@keyframes pop{from{transform:scale(.95);opacity:0}}
+.steps{display:flex;gap:6px;margin:14px 0}.steps i{flex:1;height:4px;border-radius:4px;background:var(--ln)}.steps i.d{background:var(--red)}
+.pr{height:8px;border-radius:8px;background:var(--ln);overflow:hidden;margin:14px 0}.pr div{height:100%;background:var(--red);width:0;transition:width 1s linear}
+.note{background:#1c1111;border:1px solid #4b1d1d;border-radius:12px;padding:12px;color:#fca5a5;margin-top:14px}
+.fm{display:grid;gap:10px;margin-top:14px}.fm label,form.ad label{display:grid;gap:5px;color:var(--mut);font-size:13px}
+.fm input,form.ad input,form.ad select,form.ad textarea{background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:11px;color:#fff;width:100%}
+form.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px}form.ad .w{grid-column:1/-1}
+.tbl{width:100%;border-collapse:collapse}.tbl td{padding:9px 6px;border-bottom:1px solid var(--ln);font-size:14px}
+#top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;background:var(--red);border:0;color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:35}
+#top.show{opacity:1;pointer-events:auto}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 18px;border-radius:12px;font-weight:700;z-index:90;display:none}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(3,1fr)}.dt{grid-template-columns:1fr}.side{position:static}}
+@media(max-width:760px){
+ .rail{top:auto;bottom:0;left:0;right:0;width:auto;height:calc(64px + env(safe-area-inset-bottom,0px));flex-direction:row;justify-content:space-around;padding:0 10px env(safe-area-inset-bottom,0px);border-right:0;border-top:1px solid var(--ln);gap:0}
+ .rail .vx{display:none}.ri.on::before{display:none}.main{margin-left:0;padding-bottom:84px}
+ .top{height:64px;padding:0 14px;justify-content:space-between}.top .mid{justify-content:flex-start}.prof{position:static;padding:9px 14px}
+ .wrap{padding:12px 14px 30px}.slide{min-height:260px}.sc h2{font-size:18px}.sc .tn{width:56px;height:56px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:10px}.row .card{flex-basis:220px}#top{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+ .pill a{padding:7px 12px}.hdl{display:none}form.ad{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<aside class="rail" aria-label="Navigasi"><a class="vx hd" href="#home" aria-label="VYRNIX">V<b>X</b></a>
+<a class="ri" data-r="home" href="#home" aria-label="Home" id="r1"></a><a class="ri" data-r="search" href="#search" aria-label="Cari" id="r2"></a><a class="ri" data-r="saved" href="#saved" aria-label="Tersimpan" id="r3"></a><a class="ri" data-r="settings" href="#settings" aria-label="Pengaturan" id="r4"></a></aside>
+<div class="main"><div class="top" id="top0"></div><main id="app"></main></div>
+<button id="top" aria-label="Kembali ke atas"></button>
+<div class="mod" id="mod"><div class="mb" id="mb"></div></div><div id="toast"></div>
+<script>
+/* ===== KONFIGURASI ===== */
+const DL_STEPS=[{title:"Siapkan Minecraft",text:"Pastikan Minecraft Bedrock sudah terpasang.",wait:3},{title:"Memeriksa file",text:"Kami memeriksa tautan file untuk Anda.",wait:4},{title:"Tautan siap",text:"Tekan tombol di bawah untuk mengunduh.",wait:0}];
+const SOCIAL=[["Discord","#"],["Telegram","#"],["YouTube","#"],["TikTok","#"],["X","#"]]; // ganti # dengan URL asli
+const CATS={"addons":["Add-ons","#f59e0b"],"maps":["Maps","#f97316"],"skins":["Skins","#a855f7"],"texture-packs":["Texture Packs","#22c55e"]};
+const PER=8,KEY="vyrnix-items-v2",VER="VYRNIX v1.0";
+const SEED=[
+["Dragon Mounts Reborn","addons","1.21.50","12 MB","2026-12-01","Naik dan jinakkan naga dengan sistem telur dan evolusi.",["6 jenis naga","Telur dan evolusi","Pelana terbang"]],
+["Realistic Shaders HD","texture-packs","1.21.40","48 MB","2026-11-28","Pencahayaan dan tekstur 128x yang terasa nyata.",["Resolusi 128x","Air dan langit baru","Ringan untuk HP"]],
+["Skyblock Survival","maps","1.21.50","9 MB","2026-11-25","Bertahan hidup di pulau melayang dengan quest harian.",["20 quest","Pulau acak","Toko NPC"]],
+["Ninja Skin Pack","skins","1.21.30","2 MB","2026-11-22","Kumpulan 15 skin ninja dengan detail tajam.",["15 skin","Slim dan classic","Gratis"]],
+["Furniture Plus","addons","1.21.50","7 MB","2026-11-20","Lebih dari 200 furnitur untuk rumah impian.",["200+ furnitur","Bisa diputar","Tanpa experimental"]],
+["Pixel Perfect 32x","texture-packs","1.21.40","6 MB","2026-11-18","Pack 32x bersih dan konsisten untuk PvP.",["Low fire","Hitbox jelas","FPS tinggi"]],
+["Mega City Map","maps","1.21.40","85 MB","2026-11-15","Kota modern raksasa dengan jalan dan bandara.",["Kota 4000 blok","Interior detail","Kendaraan"]],
+["Anime Heroes Skins","skins","1.21.30","3 MB","2026-11-12","Skin pahlawan anime populer dalam satu paket.",["20 skin","Efek jubah","Update berkala"]],
+["Guns and Weapons","addons","1.21.50","15 MB","2026-11-10","Senjata api, amunisi, dan crafting workshop.",["30 senjata","Animasi isi ulang","Mode PvE"]],
+["Cozy Villages","maps","1.21.30","22 MB","2026-11-05","Desa hangat dengan musim dan festival.",["8 desa","Festival","Quest NPC"]],
+["Magic Spells","addons","1.21.40","10 MB","2026-11-01","Pelajari mantra dan buat tongkat sihir sendiri.",["40 mantra","Skill tree","Boss baru"]],
+["Neon Night Pack","texture-packs","1.21.30","18 MB","2026-10-28","Tema malam neon dengan UI gelap.",["UI gelap","Langit malam","Partikel baru"]]
+].map((a,i)=>({id:i+1,title:a[0],cat:a[1],ver:a[2],size:a[3],date:a[4],desc:a[5],feat:a[6],platform:"Android, iOS, Windows",long:a[5]+" Dirancang untuk Minecraft Bedrock Edition. Ubah teks ini lewat Panel Admin.",thumb:"",dl:""}));
+/* ===== UTIL ===== */
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast("Penyimpanan penuh");return false}}};
+const P={home:'<rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="M7 10v4M5 12h4M16 11h.01M18.5 13h.01"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',heart:'<path d="M12 20s-8-4.6-9-10a5 5 0 0 1 9-2.5A5 5 0 0 1 21 10c-1 5.4-9 10-9 10z"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',dl:'<path d="M12 4v11m-5-4 5 5 5-5M5 20h14"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',l:'<path d="m15 6-6 6 6 6"/>',r:'<path d="m9 6 6 6-6 6"/>',ne:'<path d="M7 17 17 7M8 7h9v9"/>',hs:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/>',up:'<path d="m6 15 6-6 6 6"/>',box:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 12h16M12 4v16"/>',gl:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',sk:'<circle cx="12" cy="7" r="3.5"/><path d="M5 21l3-9h8l3 9z"/>',tx:'<path d="M4 20 15 9M14 4l6 6-3 3-6-6z"/>'};
+const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+const CI={addons:"box",maps:"gl",skins:"sk","texture-packs":"tx"};
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function art(seed,n,title){let h=7;for(const c of seed+n)h=(h*31+c.charCodeAt(0))>>>0;const r=()=>(h=(h*1103515245+12345)>>>0)/4294967296,hue=[8,30,260,150,200][Math.floor(r()*5)],s=32;let g="";
+ for(let y=0;y<10;y++)for(let x=0;x<16;x++){const v=r();g+=`<rect x="${x*s}" y="${y*s}" width="${s}" height="${s}" fill="hsl(${hue},${35+v*30}%,${(y>6?10:18)+v*16}%)"/>`}
+ const w=(title||"").toUpperCase().split(" "),a=[];let l="";w.forEach(x=>{if((l+" "+x).trim().length>11&&l){a.push(l);l=x}else l=(l+" "+x).trim()});a.push(l);
+ const t=n===0?a.slice(0,3).map((q,i)=>`<text x="256" y="${130+i*58-(a.length-1)*20}" text-anchor="middle" font-family="Impact,Outfit,sans-serif" font-size="54" fill="#FACC15" stroke="#000" stroke-width="8" paint-order="stroke">${esc(q)}</text>`).join(""):`<rect x="${100+n*70}" y="90" width="110" height="110" fill="#EF4444"/><rect x="${135+n*70}" y="125" width="40" height="40" fill="#0A0A0A"/>`;
+ return"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 320"><rect width="512" height="320" fill="#111"/>${g}${t}<rect x="14" y="258" width="150" height="46" fill="rgba(0,0,0,.55)" stroke="#aaa" stroke-width="3"/><text x="24" y="292" font-family="Outfit,sans-serif" font-weight="800" font-size="30" fill="#bbb">${n===0?"VYRNIX":"Shot "+n}</text></svg>`)}
+const img=(it,n=0)=>n===0&&it.thumb?it.thumb:art(it.title,n,it.title);
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",2400)}
+/* ===== DATA & AKUN ===== */
+let items=ls.get(KEY,null);if(!Array.isArray(items))items=SEED;
+const saveI=()=>ls.set(KEY,items);
+let saved=ls.get("vyrnix-saved",[]),users=ls.get("vyrnix-users",[]),sess=ls.get("vyrnix-session",null);
+const me=()=>users.find(u=>u.email===sess);
+const sorted=()=>[...items].sort((a,b)=>b.date.localeCompare(a.date));
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const card=it=>`<a class="card" href="#mod-${it.id}-${slug(it.title)}"><div class="im"><img loading="lazy" src="${img(it)}" alt="${esc(it.title)}"></div><button class="hb ${saved.includes(it.id)?"on":""}" data-h="${it.id}" aria-label="Simpan">${ic("heart",16)}</button><div class="cb"><h3>${esc(it.title)}</h3><div class="cr"><span class="tag">${CATS[it.cat][0]}</span><span class="dl" aria-label="Detail">${ic("dl",20)}</span></div></div></a>`;
+const sk=n=>`<div class="grid">${'<div class="sk"></div>'.repeat(n)}</div>`;
+/* ===== TOP BAR ===== */
+let st={q:"",page:1,cat:""},tm,cr;
+function topbar(r){
+ const mid=r==="home"?`<div class="pill"><a class="on" href="#home">${ic("home",15)}Home</a><a href="#search">${ic("search",15)}<span class="hdl">Browse</span></a></div>`:`<form class="sbox" id="tf">${ic("search",18)}<input id="tq" type="search" placeholder="Search mods…" aria-label="Cari" value="${esc(st.q)}"></form>`;
+ $("#top0").innerHTML=`<div class="mid">${mid}</div><button class="prof" id="pf">${me()?esc(me().name):"Profile"}</button>`;
+ $("#pf").onclick=()=>me()?location.hash="#settings":authModal();
+ const f=$("#tf");if(f)f.onsubmit=e=>{e.preventDefault();st={q:$("#tq").value.trim(),page:1,cat:""};location.hash==="#search"?route():location.hash="#search"};
+}
+/* ===== HALAMAN ===== */
+const app=$("#app");
+function bind(){document.querySelectorAll("[data-h]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const id=+b.dataset.h;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];ls.set("vyrnix-saved",saved);b.classList.toggle("on",saved.includes(id));toast(saved.includes(id)?"Disimpan":"Dihapus dari tersimpan")})}
+function home(){
+ document.title="VYRNIX – Minecraft Bedrock Add-ons";
+ const L=sorted(),sl=L.slice(0,4),sm=L.slice(1,5),pop=[...items].sort((a,b)=>(b.id*7%11)-(a.id*7%11)).slice(0,8);let i=0;
+ const slide=it=>`<a class="slide" href="#mod-${it.id}-${slug(it.title)}" aria-label="${esc(it.title)}"><img src="${img(it,0)}" alt=""><div class="sc"><img class="tn" src="${img(it)}" alt=""><div style="flex:1"><h2>${esc(it.title)}</h2><span class="tag">${CATS[it.cat][0]}</span></div><span class="dl">${ic("dl",26)}</span></div></a>`;
+ const row=(t,l,h)=>`<div class="sh"><h2>${t}</h2><hr><a href="#${h}">MORE ›</a><button class="ar" data-a="-1" aria-label="Kiri">${ic("l",16)}</button><button class="ar" data-a="1" aria-label="Kanan">${ic("r",16)}</button></div><div class="row">${l.map(card).join("")}</div>`;
+ app.innerHTML=`<div class="wrap"><div class="hero"><div id="sl">${slide(sl[0])}</div><div class="g4">${sm.map(card).join("")}</div></div>
+ <div class="dots" id="dts">${sl.map((_,k)=>`<button class="${k?"":"on"}" data-k="${k}" aria-label="Slide ${k+1}"></button>`).join("")}</div>
+ <div class="cats">${Object.entries(CATS).map(([k,[n,c]])=>`<a class="cp" href="#${k}" style="color:${c};border-color:${c}66">${ic(CI[k],20)}${n}</a>`).join("")}</div>
+ ${row("Latest Mods",L.slice(0,8),"search")}${row("Popular Downloads",pop,"search")}</div>`;
+ const go=k=>{i=k;$("#sl").innerHTML=slide(sl[k]);document.querySelectorAll("#dts button").forEach((b,j)=>b.classList.toggle("on",j===k))};
+ document.querySelectorAll("#dts button").forEach(b=>b.onclick=()=>{go(+b.dataset.k);run()});
+ const run=()=>{clearInterval(cr);cr=setInterval(()=>go((i+1)%sl.length),5000)};run();
+ document.querySelectorAll(".ar").forEach(b=>b.onclick=()=>b.closest(".sh").nextElementSibling.scrollBy({left:+b.dataset.a*600,behavior:"smooth"}));bind();
+}
+function browse(cat){
+ st.cat=cat||"";document.title=(cat?CATS[cat][0]:"Browse")+" – VYRNIX";
+ app.innerHTML=`<div class="wrap"><h1 style="font-size:30px">${cat?CATS[cat][0]:"Jelajahi konten"}</h1><div class="chips">${[["search","Semua"],...Object.entries(CATS).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<a class="chip ${(cat||"search")===k?"on":""}" href="#${k}">${n}</a>`).join("")}</div><div id="res">${sk(8)}</div></div>`;
+ const go=()=>{const q=st.q.toLowerCase(),l=sorted().filter(i=>(!cat||i.cat===cat)&&(!q||(i.title+i.desc+CATS[i.cat][0]+i.ver).toLowerCase().includes(q))),pages=Math.max(1,Math.ceil(l.length/PER));st.page=Math.min(st.page,pages);
+  $("#res").innerHTML=!l.length?`<div class="empty"><h3>Tidak ada hasil</h3><p>Coba kata kunci lain atau pilih kategori berbeda.</p><button class="btn g" id="rs">Reset pencarian</button></div>`:`<div class="grid">${l.slice((st.page-1)*PER,st.page*PER).map(card).join("")}</div>${pages>1?`<div class="pg"><button ${st.page<2?"disabled":""} data-p="${st.page-1}">‹</button>${Array.from({length:pages},(_,k)=>`<button class="${k+1===st.page?"on":""}" data-p="${k+1}">${k+1}</button>`).join("")}<button ${st.page>=pages?"disabled":""} data-p="${st.page+1}">›</button></div>`:""}`;
+  const rs=$("#rs");if(rs)rs.onclick=()=>{st.q="";topbar("x");go()};
+  document.querySelectorAll(".pg button").forEach(b=>b.onclick=()=>{st.page=+b.dataset.p;go();scrollTo(0,0)});bind()};
+ setTimeout(go,300);
+}
+function savedPg(){document.title="Tersimpan – VYRNIX";const l=items.filter(i=>saved.includes(i.id));
+ app.innerHTML=`<div class="wrap"><h1 style="font-size:30px;margin-bottom:18px">Saved mods</h1>${l.length?`<div class="grid">${l.map(card).join("")}</div>`:`<div class="empty"><h3>Belum ada yang disimpan</h3><p>Tekan ikon hati pada kartu untuk menyimpan mod.</p><a class="btn" href="#search">Jelajahi mod</a></div>`}</div>`;bind()}
+function detail(id){
+ const it=items.find(i=>i.id==id);
+ if(!it){app.innerHTML=`<div class="wrap"><div class="empty"><h3>Konten tidak ditemukan</h3><a class="btn" href="#search">Jelajahi mod</a></div></div>`;return}
+ document.title=it.title+" – VYRNIX";const rel=items.filter(i=>i.cat===it.cat&&i.id!==it.id).slice(0,4),f=d=>new Date(d).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});
+ app.innerHTML=`<div class="wrap"><p style="color:var(--mut)"><a href="#home">Home</a> / <a href="#${it.cat}">${CATS[it.cat][0]}</a> / ${esc(it.title)}</p><div class="dt"><article><img class="big" id="bi" src="${img(it)}" alt="${esc(it.title)}"><div class="shots">${[1,2,3].map(n=>`<img src="${img(it,n)}" alt="Screenshot ${n}">`).join("")}</div>
+ <h1 style="font-size:32px;margin-bottom:8px">${esc(it.title)}</h1><span class="tag">${CATS[it.cat][0]}</span><div class="box" style="margin-top:16px"><h3>Deskripsi</h3><p style="margin:0">${esc(it.long||it.desc)}</p></div><div class="box"><h3>Fitur utama</h3><ul class="f">${it.feat.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></article>
+ <aside class="side"><div class="box"><button class="btn" style="width:100%;font-size:16px" id="db">${ic("dl",20)}Download</button><button class="btn g" style="width:100%;margin:10px 0 12px" data-h="${it.id}">${ic("heart",18)}${saved.includes(it.id)?"Tersimpan":"Simpan"}</button><div class="kv"><span>Versi</span>${esc(it.ver)}</div><div class="kv"><span>Ukuran</span>${esc(it.size)}</div><div class="kv"><span>Platform</span>${esc(it.platform)}</div><div class="kv"><span>Rilis</span>${f(it.date)}</div></div></aside></div>
+ ${rel.length?`<div class="sh"><h2>Related</h2><hr></div><div class="grid">${rel.map(card).join("")}</div>`:""}</div>`;
+ document.querySelectorAll(".shots img").forEach(s=>s.onclick=()=>$("#bi").src=s.src);$("#db").onclick=()=>flow(it);
+ const hb=document.querySelector("aside [data-h]");hb.onclick=()=>{const k=saved.includes(it.id);saved=k?saved.filter(x=>x!==it.id):[...saved,it.id];ls.set("vyrnix-saved",saved);hb.lastChild.textContent=k?"Simpan":"Tersimpan"};
+ bind();
+}
+function settings(){
+ document.title="Pengaturan – VYRNIX";const u=me();
+ const row=(i,t,s,id)=>`<button class="lr" id="${id}"><span class="ic">${ic(i,22)}</span><span><b>${t}</b><small>${s}</small></span><span class="sp"></span><span class="ic">${ic("ne",16)}</span></button>`;
+ app.innerHTML=`<div class="wrap"><div class="st"><div style="text-align:center"><div class="hd" style="font-size:34px;font-weight:800;letter-spacing:.06em">VYRN<span style="color:var(--red)">IX</span></div></div>
+ <div class="lr" style="cursor:default;padding:20px"><span class="ic" style="background:var(--p2);padding:14px;border-radius:14px">${ic("user",24)}</span><span><b>${u?esc(u.name):"Guest profile"}</b><small>${u?esc(u.email)+(u.admin?" · Admin":""):"Masuk untuk membuka fitur akun."}</small></span><span class="sp"></span><button class="btn ${u?"g":""}" id="au">${u?"Keluar":"Masuk"}</button></div>
+ ${row("heart","Saved mods",saved.length+" tersimpan di perangkat ini","s1")}${u&&u.admin?row("gear","Panel Admin","Kelola konten VYRNIX","s2"):""}${row("hs","Support","Hubungi tim VYRNIX","s3")}${row("doc","Privacy &amp; terms","Kebijakan penggunaan VYRNIX","s4")}
+ <p style="text-align:center;color:var(--mut);font-weight:700;font-size:12px;letter-spacing:.1em;margin:14px 0 0">FOLLOW VYRNIX</p><div class="soc">${SOCIAL.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${n}</a>`).join("")}</div><p style="text-align:center;color:var(--mut);font-size:12px">${VER}</p></div></div>`;
+ $("#au").onclick=()=>{if(u){sess=null;ls.set("vyrnix-session",null);toast("Anda sudah keluar");route()}else authModal()};
+ $("#s1").onclick=()=>location.hash="#saved";const a=$("#s2");if(a)a.onclick=()=>location.hash="#admin";
+ $("#s3").onclick=()=>info("Support","Kirim pertanyaan lewat Discord atau Telegram VYRNIX. Isi tautannya di konfigurasi SOCIAL.");
+ $("#s4").onclick=()=>info("Privacy &amp; terms","VYRNIX menyimpan akun dan daftar simpanan hanya di browser Anda. File add-on dimiliki oleh pembuat masing-masing. VYRNIX bukan produk resmi Mojang atau Microsoft.");
+}
+/* ===== MODAL ===== */
+const mod=$("#mod");mod.onclick=e=>{if(e.target===mod)closeM()};const closeM=()=>{clearInterval(tm);mod.classList.remove("open")};
+function info(t,x){$("#mb").innerHTML=`<h2 style="font-size:22px">${t}</h2><p style="color:var(--mut)">${x}</p><button class="btn g" style="width:100%" id="cl">Tutup</button>`;mod.classList.add("open");$("#cl").onclick=closeM}
+function authModal(reg){
+ $("#mb").innerHTML=`<h2 style="font-size:24px">${reg?"Buat akun":"Masuk"}</h2><p style="color:var(--mut);margin:4px 0 0">${reg?"Akun pertama otomatis menjadi admin.":"Masuk untuk akses akun Anda."}</p><form class="fm" id="af">${reg?'<label>Nama<input name="n" required maxlength="30"></label>':""}<label>Email<input name="e" type="email" required></label><label>Kata sandi<input name="p" type="password" required minlength="6"></label><p id="er" style="color:#fca5a5;margin:0"></p><button class="btn">${reg?"Daftar":"Masuk"}</button></form><button class="btn g" style="width:100%;margin-top:10px" id="sw">${reg?"Sudah punya akun? Masuk":"Belum punya akun? Daftar"}</button><button class="btn g" style="width:100%;margin-top:8px" id="cl">Tutup</button><p style="color:var(--mut);font-size:12px;margin-bottom:0">Akun demo, disimpan di browser ini. Untuk akun sungguhan dibutuhkan server.</p>`;
+ mod.classList.add("open");$("#cl").onclick=closeM;$("#sw").onclick=()=>authModal(!reg);
+ $("#af").onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target),em=String(f.get("e")).toLowerCase().trim(),er=$("#er");let h;try{h=await sha(String(f.get("p")))}catch(x){er.textContent="Browser tidak mendukung enkripsi.";return}
+  if(reg){if(users.some(u=>u.email===em)){er.textContent="Email sudah terdaftar.";return}users.push({name:String(f.get("n")).trim(),email:em,h,admin:!users.length});ls.set("vyrnix-users",users)}
+  else{const u=users.find(u=>u.email===em&&u.h===h);if(!u){er.textContent="Email atau kata sandi salah.";return}}
+  sess=em;ls.set("vyrnix-session",em);closeM();toast("Berhasil masuk");route()};
+}
+function flow(it,i=0){
+ const s=DL_STEPS[i],last=i===DL_STEPS.length-1;clearInterval(tm);
+ $("#mb").innerHTML=`<h2 style="font-size:22px">${s.title}</h2><div class="steps">${DL_STEPS.map((_,k)=>`<i class="${k<=i?"d":""}"></i>`).join("")}</div><p style="color:var(--mut)">${s.text}</p><p style="margin:0;font-weight:700">${esc(it.title)} · ${esc(it.size)}</p>${last?(it.dl?`<a class="btn" style="width:100%;margin-top:16px" href="${esc(it.dl)}" target="_blank" rel="noopener noreferrer">Unduh file</a>`:`<div class="note">Link download belum diisi. Tambahkan URL asli lewat Panel Admin.</div>`):`<div class="pr"><div id="pb"></div></div><button class="btn" id="nx" disabled style="width:100%">Tunggu <span id="cd">${s.wait}</span>d</button>`}<button class="btn g" id="cl" style="width:100%;margin-top:10px">Tutup</button>`;
+ mod.classList.add("open");$("#cl").onclick=closeM;
+ if(!last){let t=s.wait;const pb=$("#pb");pb.style.transitionDuration=s.wait+"s";requestAnimationFrame(()=>pb.style.width="100%");tm=setInterval(()=>{t--;$("#cd").textContent=t;if(t<=0){clearInterval(tm);const n=$("#nx");n.disabled=false;n.textContent="Lanjut";n.onclick=()=>flow(it,i+1)}},1000)}
+}
+/* ===== ADMIN ===== */
+function admin(ed){
+ document.title="Admin – VYRNIX";const u=me();
+ if(!u||!u.admin){app.innerHTML=`<div class="wrap"><div class="empty"><h3>Khusus admin</h3><p>Masuk dengan akun admin untuk mengelola konten.</p><button class="btn" id="lg">Masuk</button></div></div>`;$("#lg").onclick=()=>authModal();return}
+ const e=ed?items.find(i=>i.id==ed):null,v=k=>esc(e?e[k]:"");
+ app.innerHTML=`<div class="wrap"><h1 style="font-size:30px">Panel Admin</h1><p style="color:var(--mut)">Data tersimpan di browser ini. Export JSON untuk cadangan atau untuk dimasukkan ke SEED.</p><div class="box"><h3>${e?"Edit konten":"Tambah konten"}</h3><form class="ad" id="af">
+ <label class="w">Nama<input name="title" required value="${v("title")}"></label><label>Kategori<select name="cat">${Object.entries(CATS).map(([k,c])=>`<option value="${k}" ${e&&e.cat===k?"selected":""}>${c[0]}</option>`).join("")}</select></label><label>Versi Minecraft<input name="ver" required value="${v("ver")||"1.21.50"}"></label><label>Ukuran file<input name="size" required value="${v("size")}" placeholder="12 MB"></label><label>Platform<input name="platform" value="${v("platform")||"Android, iOS, Windows"}"></label>
+ <label class="w">Deskripsi singkat<input name="desc" required value="${v("desc")}"></label><label class="w">Deskripsi lengkap<textarea name="long" rows="3">${v("long")}</textarea></label><label class="w">Fitur (pisahkan koma)<input name="feat" value="${esc(e?e.feat.join(", "):"")}"></label><label class="w">URL download asli<input name="dl" type="url" placeholder="https://…" value="${v("dl")}"></label><label class="w">Thumbnail (maks 600 KB)<input name="file" type="file" accept="image/*"></label>
+ <div class="w" style="display:flex;gap:8px"><button class="btn">${e?"Simpan":"Tambah"}</button>${e?'<a class="btn g" href="#admin">Batal</a>':""}</div></form></div>
+ <div class="box"><h3>Konten (${items.length})</h3><div style="overflow-x:auto"><table class="tbl">${items.map(i=>`<tr><td>${esc(i.title)}</td><td>${CATS[i.cat][0]}</td><td style="white-space:nowrap"><a class="btn g" style="padding:6px 12px" href="#admin-${i.id}">Edit</a> <button class="btn g" style="padding:6px 12px" data-d="${i.id}">Hapus</button></td></tr>`).join("")}</table></div><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn g" id="ex">Export JSON</button><button class="btn g" id="rt">Reset data contoh</button></div></div></div>`;
+ document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{if(b.dataset.c){items=items.filter(i=>i.id!=b.dataset.d);saveI();admin()}else{b.dataset.c=1;b.textContent="Yakin?"}});
+ $("#ex").onclick=()=>navigator.clipboard?.writeText(JSON.stringify(items)).then(()=>toast("JSON disalin"),()=>toast("Gagal menyalin"));$("#rt").onclick=()=>{items=SEED;saveI();admin()};
+ $("#af").onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target),o={};["title","cat","ver","size","platform","desc","long","dl"].forEach(k=>o[k]=String(f.get(k)).trim());o.feat=String(f.get("feat")).split(",").map(s=>s.trim()).filter(Boolean);
+  const fl=f.get("file");let th=e?e.thumb:"";if(fl&&fl.size){if(fl.size>6e5){toast("Gambar maksimal 600 KB");return}th=await new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(fl)})}o.thumb=th;
+  if(e)Object.assign(e,o);else items.unshift({id:Math.max(0,...items.map(i=>i.id))+1,date:new Date().toISOString().slice(0,10),...o});saveI();toast("Tersimpan");location.hash="#admin"};
+}
+/* ===== ROUTER ===== */
+function route(){
+ const h=(location.hash||"#home").slice(1);clearInterval(tm);clearInterval(cr);closeM();let m;
+ const R=h.startsWith("mod")?"home":h.startsWith("admin")?"settings":CATS[h]?"search":h;
+ ["home","search","saved","settings"].forEach((k,i)=>{const a=$("#r"+(i+1));a.innerHTML=ic(k==="home"?"home":k==="saved"?"heart":k==="settings"?"gear":"search");a.classList.toggle("on",k===R)});
+ topbar(h==="home"?"home":"x");
+ if(h==="search")browse(null);else if(CATS[h])browse(h);else if(h==="saved")savedPg();else if(h==="settings")settings();
+ else if(m=h.match(/^mod-(\d+)/))detail(m[1]);else if(h==="admin")admin();else if(m=h.match(/^admin-(\d+)$/))admin(m[1]);else home();
+ scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+const tp=$("#top");tp.innerHTML=ic("up",20);addEventListener("scroll",()=>tp.classList.toggle("show",scrollY>500),{passive:true});tp.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+route();
+</script>
+</body>
+</html>
