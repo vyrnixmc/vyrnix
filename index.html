@@ -125,6 +125,7 @@ form.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px}form.ad .w{grid-colu
 <div class="main"><div class="top" id="top0"></div><main id="app"></main></div>
 <button id="top" aria-label="Kembali ke atas"></button>
 <div class="mod" id="mod"><div class="mb" id="mb"></div></div><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 /* ===== KONFIGURASI ===== */
 const DL_STEPS=[{title:"Siapkan Minecraft",text:"Pastikan Minecraft Bedrock sudah terpasang.",wait:3},{title:"Memeriksa file",text:"Kami memeriksa tautan file untuk Anda.",wait:4},{title:"Tautan siap",text:"Tekan tombol di bawah untuk mengunduh.",wait:0}];
@@ -160,10 +161,19 @@ function art(seed,n,title){let h=7;for(const c of seed+n)h=(h*31+c.charCodeAt(0)
 const img=(it,n=0)=>n===0&&it.thumb?it.thumb:art(it.title,n,it.title);
 function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",2400)}
 /* ===== DATA & AKUN ===== */
-let items=ls.get(KEY,null);if(!Array.isArray(items))items=SEED;
-const saveI=()=>ls.set(KEY,items);
-let saved=ls.get("vyrnix-saved",[]),users=ls.get("vyrnix-users",[]),sess=ls.get("vyrnix-session",null);
-const me=()=>users.find(u=>u.email===sess);
+/* ===== SUPABASE: isi dua nilai ini (Project Settings > API). Kosong = mode lokal. ===== */
+const SB_URL="https://dilvzpjdioxkprmqmbyg.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRpbHZ6cGpkaW94a3BybXFtYnlnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NTM3ODksImV4cCI6MjExMjMyOTc4OX0.UBMi_bCbopHYDTtXGrpLt1tNjs1ynpvXMi8IZoj7-_o";
+const sb=(SB_URL&&SB_KEY&&window.supabase)?supabase.createClient(SB_URL,SB_KEY):null;
+let items=sb?[]:(ls.get(KEY,null)||SEED);
+const saveI=()=>sb?0:ls.set(KEY,items);
+let saved=ls.get("vyrnix-saved",[]),users=ls.get("vyrnix-users",[]),sess=ls.get("vyrnix-session",null),cur=null;
+const me=()=>sb?cur:users.find(u=>u.email===sess);
+const fromRow=r=>({id:r.id,title:r.title,cat:r.cat,ver:r.ver||"",size:r.size||"",platform:r.platform||"",desc:r.descr||"",long:r.long_desc||"",feat:r.feat||[],thumb:r.thumb_url||"",dl:r.dl||"",date:(r.created_at||"").slice(0,10)});
+const toRow=o=>({title:o.title,cat:o.cat,ver:o.ver,size:o.size,platform:o.platform,descr:o.desc,long_desc:o.long,feat:o.feat,thumb_url:o.thumb,dl:o.dl});
+async function loadItems(){const{data,error}=await sb.from("mods").select("*").order("created_at",{ascending:false});if(error){toast("Gagal memuat data");return}items=data.map(fromRow)}
+async function loadUser(){const{data:{session}}=await sb.auth.getSession();cur=null;if(!session)return;const u=session.user,{data:p}=await sb.from("profiles").select("name,is_admin").eq("id",u.id).maybeSingle();cur={id:u.id,email:u.email,name:(p&&p.name)||u.email.split("@")[0],admin:!!(p&&p.is_admin)};const{data:sv}=await sb.from("saves").select("mod_id").eq("user_id",u.id);if(sv)saved=[...new Set([...saved,...sv.map(x=>x.mod_id)])]}
+function syncSave(id){ls.set("vyrnix-saved",saved);if(sb&&cur){(saved.includes(id)?sb.from("saves").insert({user_id:cur.id,mod_id:id}):sb.from("saves").delete().eq("user_id",cur.id).eq("mod_id",id)).then(()=>{})}}
+async function upThumb(fl){const p=Date.now()+"-"+fl.name.replace(/[^a-z0-9.]+/gi,"-"),{error}=await sb.storage.from("thumbs").upload(p,fl);if(error){toast(error.message);throw error}return sb.storage.from("thumbs").getPublicUrl(p).data.publicUrl}
 const sorted=()=>[...items].sort((a,b)=>b.date.localeCompare(a.date));
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 const card=it=>`<a class="card" href="#mod-${it.id}-${slug(it.title)}"><div class="im"><img loading="lazy" src="${img(it)}" alt="${esc(it.title)}"></div><button class="hb ${saved.includes(it.id)?"on":""}" data-h="${it.id}" aria-label="Simpan">${ic("heart",16)}</button><div class="cb"><h3>${esc(it.title)}</h3><div class="cr"><span class="tag">${CATS[it.cat][0]}</span><span class="dl" aria-label="Detail">${ic("dl",20)}</span></div></div></a>`;
@@ -178,7 +188,7 @@ function topbar(r){
 }
 /* ===== HALAMAN ===== */
 const app=$("#app");
-function bind(){document.querySelectorAll("[data-h]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const id=+b.dataset.h;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];ls.set("vyrnix-saved",saved);b.classList.toggle("on",saved.includes(id));toast(saved.includes(id)?"Disimpan":"Dihapus dari tersimpan")})}
+function bind(){document.querySelectorAll("[data-h]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const id=+b.dataset.h;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];syncSave(id);b.classList.toggle("on",saved.includes(id));toast(saved.includes(id)?"Disimpan":"Dihapus dari tersimpan")})}
 function home(){
  document.title="VYRNIX – Minecraft Bedrock Add-ons";
  const L=sorted(),sl=L.slice(0,4),sm=L.slice(1,5),pop=[...items].sort((a,b)=>(b.id*7%11)-(a.id*7%11)).slice(0,8);let i=0;
@@ -213,7 +223,7 @@ function detail(id){
  <aside class="side"><div class="box"><button class="btn" style="width:100%;font-size:16px" id="db">${ic("dl",20)}Download</button><button class="btn g" style="width:100%;margin:10px 0 12px" data-h="${it.id}">${ic("heart",18)}${saved.includes(it.id)?"Tersimpan":"Simpan"}</button><div class="kv"><span>Versi</span>${esc(it.ver)}</div><div class="kv"><span>Ukuran</span>${esc(it.size)}</div><div class="kv"><span>Platform</span>${esc(it.platform)}</div><div class="kv"><span>Rilis</span>${f(it.date)}</div></div></aside></div>
  ${rel.length?`<div class="sh"><h2>Related</h2><hr></div><div class="grid">${rel.map(card).join("")}</div>`:""}</div>`;
  document.querySelectorAll(".shots img").forEach(s=>s.onclick=()=>$("#bi").src=s.src);$("#db").onclick=()=>flow(it);
- const hb=document.querySelector("aside [data-h]");hb.onclick=()=>{const k=saved.includes(it.id);saved=k?saved.filter(x=>x!==it.id):[...saved,it.id];ls.set("vyrnix-saved",saved);hb.lastChild.textContent=k?"Simpan":"Tersimpan"};
+ const hb=document.querySelector("aside [data-h]");hb.onclick=()=>{const k=saved.includes(it.id);saved=k?saved.filter(x=>x!==it.id):[...saved,it.id];syncSave(it.id);hb.lastChild.textContent=k?"Simpan":"Tersimpan"};
  bind();
 }
 function settings(){
@@ -223,7 +233,7 @@ function settings(){
  <div class="lr" style="cursor:default;padding:20px"><span class="ic" style="background:var(--p2);padding:14px;border-radius:14px">${ic("user",24)}</span><span><b>${u?esc(u.name):"Guest profile"}</b><small>${u?esc(u.email)+(u.admin?" · Admin":""):"Masuk untuk membuka fitur akun."}</small></span><span class="sp"></span><button class="btn ${u?"g":""}" id="au">${u?"Keluar":"Masuk"}</button></div>
  ${row("heart","Saved mods",saved.length+" tersimpan di perangkat ini","s1")}${u&&u.admin?row("gear","Panel Admin","Kelola konten VYRNIX","s2"):""}${row("hs","Support","Hubungi tim VYRNIX","s3")}${row("doc","Privacy &amp; terms","Kebijakan penggunaan VYRNIX","s4")}
  <p style="text-align:center;color:var(--mut);font-weight:700;font-size:12px;letter-spacing:.1em;margin:14px 0 0">FOLLOW VYRNIX</p><div class="soc">${SOCIAL.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${n}</a>`).join("")}</div><p style="text-align:center;color:var(--mut);font-size:12px">${VER}</p></div></div>`;
- $("#au").onclick=()=>{if(u){sess=null;ls.set("vyrnix-session",null);toast("Anda sudah keluar");route()}else authModal()};
+ $("#au").onclick=()=>{if(u){if(sb){sb.auth.signOut().then(()=>{cur=null;toast("Anda sudah keluar");route()})}else{sess=null;ls.set("vyrnix-session",null);toast("Anda sudah keluar");route()}}else authModal()};
  $("#s1").onclick=()=>location.hash="#saved";const a=$("#s2");if(a)a.onclick=()=>location.hash="#admin";
  $("#s3").onclick=()=>info("Support","Kirim pertanyaan lewat Discord atau Telegram VYRNIX. Isi tautannya di konfigurasi SOCIAL.");
  $("#s4").onclick=()=>info("Privacy &amp; terms","VYRNIX menyimpan akun dan daftar simpanan hanya di browser Anda. File add-on dimiliki oleh pembuat masing-masing. VYRNIX bukan produk resmi Mojang atau Microsoft.");
@@ -231,7 +241,19 @@ function settings(){
 /* ===== MODAL ===== */
 const mod=$("#mod");mod.onclick=e=>{if(e.target===mod)closeM()};const closeM=()=>{clearInterval(tm);mod.classList.remove("open")};
 function info(t,x){$("#mb").innerHTML=`<h2 style="font-size:22px">${t}</h2><p style="color:var(--mut)">${x}</p><button class="btn g" style="width:100%" id="cl">Tutup</button>`;mod.classList.add("open");$("#cl").onclick=closeM}
+function newPw(){$("#mb").innerHTML=`<h2 style="font-size:22px">Kata sandi baru</h2><form class="fm" id="nf"><label>Kata sandi baru<input name="p" type="password" required minlength="6"></label><p id="er" style="color:#fca5a5;margin:0"></p><button class="btn">Simpan</button></form>`;mod.classList.add("open");$("#nf").onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.updateUser({password:e.target.p.value});if(error){$("#er").textContent=error.message;return}closeM();toast("Kata sandi diubah")}}
 function authModal(reg){
+ if(!sb)return authModalLocal(reg);
+ $("#mb").innerHTML=`<h2 style="font-size:24px">${reg?"Buat akun":"Masuk"}</h2><form class="fm" id="af">${reg?'<label>Nama<input name="n" required maxlength="30"></label>':""}<label>Email<input name="e" type="email" required></label><label>Kata sandi<input name="p" type="password" required minlength="6"></label><p id="er" style="color:#fca5a5;margin:0"></p><button class="btn">${reg?"Daftar":"Masuk"}</button></form>${reg?"":'<button class="btn g" style="width:100%;margin-top:10px" id="fp">Lupa kata sandi?</button>'}<button class="btn g" style="width:100%;margin-top:10px" id="sw">${reg?"Sudah punya akun? Masuk":"Belum punya akun? Daftar"}</button><button class="btn g" style="width:100%;margin-top:8px" id="cl">Tutup</button>`;
+ mod.classList.add("open");$("#cl").onclick=closeM;$("#sw").onclick=()=>authModal(!reg);
+ const fp=$("#fp");if(fp)fp.onclick=async()=>{const e=$("#af").e.value.trim(),er=$("#er");if(!e){er.textContent="Isi email dulu.";return}const{error}=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.href.split("#")[0]});er.style.color=error?"#fca5a5":"#86efac";er.textContent=error?error.message:"Tautan reset dikirim ke email Anda."};
+ $("#af").onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target),em=String(f.get("e")).trim(),pw=String(f.get("p")),er=$("#er");er.style.color="#fca5a5";
+  const r=reg?await sb.auth.signUp({email:em,password:pw,options:{data:{name:String(f.get("n")).trim()}}}):await sb.auth.signInWithPassword({email:em,password:pw});
+  if(r.error){er.textContent=r.error.message;return}
+  if(reg&&!r.data.session){er.style.color="#86efac";er.textContent="Cek email Anda untuk konfirmasi, lalu masuk.";return}
+  await loadUser();closeM();toast("Berhasil masuk");route()};
+}
+function authModalLocal(reg){
  $("#mb").innerHTML=`<h2 style="font-size:24px">${reg?"Buat akun":"Masuk"}</h2><p style="color:var(--mut);margin:4px 0 0">${reg?"Akun pertama otomatis menjadi admin.":"Masuk untuk akses akun Anda."}</p><form class="fm" id="af">${reg?'<label>Nama<input name="n" required maxlength="30"></label>':""}<label>Email<input name="e" type="email" required></label><label>Kata sandi<input name="p" type="password" required minlength="6"></label><p id="er" style="color:#fca5a5;margin:0"></p><button class="btn">${reg?"Daftar":"Masuk"}</button></form><button class="btn g" style="width:100%;margin-top:10px" id="sw">${reg?"Sudah punya akun? Masuk":"Belum punya akun? Daftar"}</button><button class="btn g" style="width:100%;margin-top:8px" id="cl">Tutup</button><p style="color:var(--mut);font-size:12px;margin-bottom:0">Akun demo, disimpan di browser ini. Untuk akun sungguhan dibutuhkan server.</p>`;
  mod.classList.add("open");$("#cl").onclick=closeM;$("#sw").onclick=()=>authModal(!reg);
  $("#af").onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target),em=String(f.get("e")).toLowerCase().trim(),er=$("#er");let h;try{h=await sha(String(f.get("p")))}catch(x){er.textContent="Browser tidak mendukung enkripsi.";return}
@@ -254,11 +276,12 @@ function admin(ed){
  <label class="w">Nama<input name="title" required value="${v("title")}"></label><label>Kategori<select name="cat">${Object.entries(CATS).map(([k,c])=>`<option value="${k}" ${e&&e.cat===k?"selected":""}>${c[0]}</option>`).join("")}</select></label><label>Versi Minecraft<input name="ver" required value="${v("ver")||"1.21.50"}"></label><label>Ukuran file<input name="size" required value="${v("size")}" placeholder="12 MB"></label><label>Platform<input name="platform" value="${v("platform")||"Android, iOS, Windows"}"></label>
  <label class="w">Deskripsi singkat<input name="desc" required value="${v("desc")}"></label><label class="w">Deskripsi lengkap<textarea name="long" rows="3">${v("long")}</textarea></label><label class="w">Fitur (pisahkan koma)<input name="feat" value="${esc(e?e.feat.join(", "):"")}"></label><label class="w">URL download asli<input name="dl" type="url" placeholder="https://…" value="${v("dl")}"></label><label class="w">Thumbnail (maks 600 KB)<input name="file" type="file" accept="image/*"></label>
  <div class="w" style="display:flex;gap:8px"><button class="btn">${e?"Simpan":"Tambah"}</button>${e?'<a class="btn g" href="#admin">Batal</a>':""}</div></form></div>
- <div class="box"><h3>Konten (${items.length})</h3><div style="overflow-x:auto"><table class="tbl">${items.map(i=>`<tr><td>${esc(i.title)}</td><td>${CATS[i.cat][0]}</td><td style="white-space:nowrap"><a class="btn g" style="padding:6px 12px" href="#admin-${i.id}">Edit</a> <button class="btn g" style="padding:6px 12px" data-d="${i.id}">Hapus</button></td></tr>`).join("")}</table></div><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn g" id="ex">Export JSON</button><button class="btn g" id="rt">Reset data contoh</button></div></div></div>`;
- document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{if(b.dataset.c){items=items.filter(i=>i.id!=b.dataset.d);saveI();admin()}else{b.dataset.c=1;b.textContent="Yakin?"}});
- $("#ex").onclick=()=>navigator.clipboard?.writeText(JSON.stringify(items)).then(()=>toast("JSON disalin"),()=>toast("Gagal menyalin"));$("#rt").onclick=()=>{items=SEED;saveI();admin()};
+ <div class="box"><h3>Konten (${items.length})</h3><div style="overflow-x:auto"><table class="tbl">${items.map(i=>`<tr><td>${esc(i.title)}</td><td>${CATS[i.cat][0]}</td><td style="white-space:nowrap"><a class="btn g" style="padding:6px 12px" href="#admin-${i.id}">Edit</a> <button class="btn g" style="padding:6px 12px" data-d="${i.id}">Hapus</button></td></tr>`).join("")}</table></div><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn g" id="ex">Export JSON</button><button class="btn g" id="rt">Isi data contoh</button></div></div></div>`;
+ document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{if(b.dataset.c){if(sb){sb.from("mods").delete().eq("id",b.dataset.d).then(async r=>{if(r.error)toast(r.error.message);else{await loadItems();admin()}})}else{items=items.filter(i=>i.id!=b.dataset.d);saveI();admin()}}else{b.dataset.c=1;b.textContent="Yakin?"}});
+ $("#ex").onclick=()=>navigator.clipboard?.writeText(JSON.stringify(items)).then(()=>toast("JSON disalin"),()=>toast("Gagal menyalin"));$("#rt").onclick=async()=>{if(sb){const r=await sb.from("mods").insert(SEED.map(toRow));if(r.error){toast(r.error.message);return}await loadItems();admin()}else{items=SEED;saveI();admin()}};
  $("#af").onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target),o={};["title","cat","ver","size","platform","desc","long","dl"].forEach(k=>o[k]=String(f.get(k)).trim());o.feat=String(f.get("feat")).split(",").map(s=>s.trim()).filter(Boolean);
-  const fl=f.get("file");let th=e?e.thumb:"";if(fl&&fl.size){if(fl.size>6e5){toast("Gambar maksimal 600 KB");return}th=await new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(fl)})}o.thumb=th;
+  const fl=f.get("file");let th=e?e.thumb:"";if(fl&&fl.size){if(fl.size>6e5){toast("Gambar maksimal 600 KB");return}th=sb?await upThumb(fl):await new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(fl)})}o.thumb=th;
+  if(sb){const r=await(e?sb.from("mods").update(toRow(o)).eq("id",e.id):sb.from("mods").insert(toRow(o)));if(r.error){toast(r.error.message);return}await loadItems();toast("Tersimpan");location.hash="#admin";return}
   if(e)Object.assign(e,o);else items.unshift({id:Math.max(0,...items.map(i=>i.id))+1,date:new Date().toISOString().slice(0,10),...o});saveI();toast("Tersimpan");location.hash="#admin"};
 }
 /* ===== ROUTER ===== */
@@ -273,7 +296,7 @@ function route(){
 }
 addEventListener("hashchange",route);
 const tp=$("#top");tp.innerHTML=ic("up",20);addEventListener("scroll",()=>tp.classList.toggle("show",scrollY>500),{passive:true});tp.onclick=()=>scrollTo({top:0,behavior:"smooth"});
-route();
+if(sb){sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY")newPw()});app.innerHTML='<div class="wrap">'+sk(8)+'</div>';Promise.all([loadItems(),loadUser()]).then(route)}else route();
 </script>
 </body>
 </html>
