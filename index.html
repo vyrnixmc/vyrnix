@@ -35,7 +35,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 .prof:hover{border-color:var(--red)}
 .wrap{max-width:1264px;margin:0 auto;padding:16px 24px 40px}
 .hero{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
-.slide{position:relative;border-radius:28px;overflow:hidden;min-height:388px;border:1px solid var(--ln);background:#111}
+.slide{display:block;position:relative;border-radius:28px;overflow:hidden;min-height:388px;border:1px solid var(--ln);background:#111}
 .slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
 .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.85))}
 .sc{position:absolute;left:22px;right:22px;bottom:22px;z-index:2;display:flex;align-items:flex-end;gap:16px}
@@ -133,7 +133,7 @@ form.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px}form.ad .w{grid-colu
 const DL_STEPS=[{title:"Siapkan Minecraft",text:"Pastikan Minecraft Bedrock sudah terpasang.",wait:3},{title:"Memeriksa file",text:"Kami memeriksa tautan file untuk Anda.",wait:4},{title:"Tautan siap",text:"Tekan tombol di bawah untuk mengunduh.",wait:0}];
 const SOCIAL=[["Discord","#"],["Telegram","#"],["YouTube","#"],["TikTok","#"],["X","#"]]; // ganti # dengan URL asli
 const CATS={"addons":["Add-ons","#f59e0b"],"maps":["Maps","#f97316"],"skins":["Skins","#a855f7"],"texture-packs":["Texture Packs","#22c55e"]};
-const PER=8,KEY="vyrnix-items-v2",VER="VYRNIX v1.3";
+const PER=8,KEY="vyrnix-items-v2",VER="VYRNIX v1.4";
 const SEED=[
 ["Dragon Mounts Reborn","addons","1.21.50","12 MB","2026-12-01","Naik dan jinakkan naga dengan sistem telur dan evolusi.",["6 jenis naga","Telur dan evolusi","Pelana terbang"]],
 ["Realistic Shaders HD","texture-packs","1.21.40","48 MB","2026-11-28","Pencahayaan dan tekstur 128x yang terasa nyata.",["Resolusi 128x","Air dan langit baru","Ringan untuk HP"]],
