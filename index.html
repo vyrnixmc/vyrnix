@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>VYRNIX – Minecraft Bedrock Add-ons, Texture Packs, Maps &amp; Skins</title>
-<meta name="claude:search" content="VYRNIX is a dark Minecraft Bedrock download app-style website with seasonal themes (Ramadhan, Christmas, Halloween, Eid al-Adha) switchable from the admin panel, with an icon sidebar, hero carousel, colored category pills and horizontal mod rows. Search, save favorites, log in, open detail pages and follow a multi-step download. Has an admin panel to manage add-ons, maps, skins and texture packs.">
+<meta name="claude:search" content="VYRNIX is a dark Minecraft Bedrock download app-style website with seasonal themes (Ramadhan, Christmas, Halloween, Eid al-Adha) switchable from the admin panel, automatic language detection (Indonesian, English, Portuguese, Spanish), with an icon sidebar, hero carousel, colored category pills and horizontal mod rows. Search, save favorites, log in, open detail pages and follow a multi-step download. Has an admin panel to manage add-ons, maps, skins and texture packs.">
 <meta name="description" content="VYRNIX: Add-ons, Texture Packs, Maps, dan Skins untuk Minecraft Bedrock Edition.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -141,6 +141,7 @@ form.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px}form.ad .w{grid-colu
 .th.on{border-color:var(--red)}.th .sw{display:flex;gap:4px}.th .sw i{width:18px;height:18px;border-radius:50%;border:1px solid #fff4}
 .ii{display:grid;gap:6px}.ii img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid var(--ln)}.ii span{font-size:12px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){#fx{display:none}}
+.lgb{position:absolute;right:196px;background:var(--p);border:1px solid var(--ln);border-radius:999px;padding:9px 12px;font-weight:600;font-size:13px;color:var(--tx);cursor:pointer}@media(max-width:760px){.lgb{position:static;margin-left:auto;margin-right:8px}}
 </style>
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("vyrnix-theme"))||"default"}catch(e){}</script>
 </head>
@@ -211,6 +212,60 @@ const sorted=()=>[...items].sort((a,b)=>b.date.localeCompare(a.date));
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 const card=it=>`<a class="card" href="#mod-${it.id}-${slug(it.title)}"><div class="im"><img loading="lazy" src="${img(it)}" alt="${esc(it.title)}"></div><button class="hb ${saved.includes(it.id)?"on":""}" data-h="${it.id}" aria-label="Simpan">${ic("heart",16)}</button><div class="cb"><h3>${esc(it.title)}</h3><div class="cr"><span class="tag">${CATS[it.cat][0]}</span><span class="dl" aria-label="Detail">${ic("dl",20)}</span></div></div></a>`;
 const sk=n=>`<div class="grid">${'<div class="sk"></div>'.repeat(n)}</div>`;
+/* ===== BAHASA ===== */
+const LANGS={id:"Indonesia",en:"English",pt:"Português",es:"Español"},LOC={id:"id-ID",en:"en-US",pt:"pt-BR",es:"es-MX"};
+/* baris: [teks Indonesia, English, Português, Español]; "" = sama dengan teks asal */
+const LD=[
+["Navigasi","Navigation","Navegação","Navegación"],["Cari","Search","Buscar","Buscar"],["Tersimpan","Saved","Salvos","Guardados"],["Pengaturan","Settings","Configurações","Ajustes"],
+["Kembali ke atas","Back to top","Voltar ao topo","Volver arriba"],["Simpan","Save","Salvar","Guardar"],["Kiri","Left","Esquerda","Izquierda"],["Kanan","Right","Direita","Derecha"],
+["Slide #","","","Diapositiva #"],["Media #","","Mídia #","Medio #"],["Detail","Details","Detalhes","Detalles"],["Profile","","Perfil","Perfil"],["Home","","Início","Inicio"],["Browse","","Explorar","Explorar"],
+["Search mods…","","Buscar mods…","Buscar mods…"],["Latest Mods","","Últimos Mods","Últimos Mods"],["Popular Downloads","","Downloads Populares","Descargas Populares"],["MORE ›","","MAIS ›","MÁS ›"],
+["Maps","","Mapas","Mapas"],["Texture Packs","","Pacotes de Texturas","Paquetes de Texturas"],
+["Belum ada konten","No content yet","Nenhum conteúdo ainda","Aún no hay contenido"],["Tambahkan mod pertama lewat Panel Admin.","Add the first mod from the Admin Panel.","Adicione o primeiro mod pelo Painel Admin.","Agrega el primer mod desde el Panel de Admin."],
+["Buka Panel Admin","Open Admin Panel","Abrir Painel Admin","Abrir Panel de Admin"],["Segera hadir","Coming soon","Em breve","Próximamente"],["Baru","New","Novo","Nuevo"],
+["Jelajahi konten","Explore content","Explorar conteúdo","Explorar contenido"],["Semua","All","Todos","Todos"],["Tidak ada hasil","No results","Nenhum resultado","Sin resultados"],
+["Coba kata kunci lain atau pilih kategori berbeda.","Try another keyword or pick a different category.","Tente outra palavra-chave ou escolha outra categoria.","Prueba otra palabra clave o elige otra categoría."],
+["Reset pencarian","Reset search","Limpar busca","Restablecer búsqueda"],["Saved mods","","Mods salvos","Mods guardados"],["Belum ada yang disimpan","Nothing saved yet","Nada salvo ainda","Aún no hay nada guardado"],
+["Tekan ikon hati pada kartu untuk menyimpan mod.","Tap the heart on a card to save a mod.","Toque no coração do cartão para salvar um mod.","Toca el corazón de una tarjeta para guardar un mod."],
+["Jelajahi mod","Browse mods","Explorar mods","Explorar mods"],["Konten tidak ditemukan","Content not found","Conteúdo não encontrado","Contenido no encontrado"],
+["Deskripsi","Description","Descrição","Descripción"],["Mod details","","Detalhes do mod","Detalles del mod"],["Kategori","Category","Categoria","Categoría"],["Versi","Version","Versão","Versión"],["File","","Arquivo","Archivo"],
+["Fitur utama","Key features","Principais recursos","Características principales"],["Download","","Baixar","Descargar"],["Ukuran","Size","Tamanho","Tamaño"],["Platform","","Plataforma","Plataforma"],["Rilis","Released","Lançamento","Lanzamiento"],["Related","","Relacionados","Relacionados"],
+["Guest profile","","Perfil de visitante","Perfil de invitado"],["Masuk","Log in","Entrar","Iniciar sesión"],["Keluar","Log out","Sair","Cerrar sesión"],
+["Masuk untuk membuka fitur akun.","Log in to unlock account features.","Entre para liberar os recursos da conta.","Inicia sesión para desbloquear las funciones de la cuenta."],
+["# tersimpan di perangkat ini","# saved on this device","# salvos neste dispositivo","# guardados en este dispositivo"],
+["Support","","Suporte","Soporte"],["Hubungi tim VYRNIX","Contact the VYRNIX team","Fale com a equipe VYRNIX","Contacta al equipo de VYRNIX"],
+["Privacy & terms","","Privacidade e termos","Privacidad y términos"],["Kebijakan penggunaan VYRNIX","VYRNIX usage policy","Política de uso da VYRNIX","Política de uso de VYRNIX"],["FOLLOW VYRNIX","","SIGA A VYRNIX","SIGUE A VYRNIX"],
+["Kirim pertanyaan lewat Discord atau Telegram VYRNIX.","Send your questions through VYRNIX on Discord or Telegram.","Envie suas dúvidas pelo Discord ou Telegram da VYRNIX.","Envía tus preguntas por el Discord o Telegram de VYRNIX."],
+["VYRNIX menyimpan akun dan daftar simpanan hanya di browser Anda. File add-on dimiliki oleh pembuat masing-masing. VYRNIX bukan produk resmi Mojang atau Microsoft.","VYRNIX stores accounts and saved lists only in your browser. Add-on files belong to their respective creators. VYRNIX is not an official Mojang or Microsoft product.","A VYRNIX guarda contas e listas de salvos apenas no seu navegador. Os arquivos dos add-ons pertencem aos respectivos criadores. A VYRNIX não é um produto oficial da Mojang ou da Microsoft.","VYRNIX guarda las cuentas y listas de guardados solo en tu navegador. Los archivos de los add-ons pertenecen a sus creadores. VYRNIX no es un producto oficial de Mojang ni de Microsoft."],
+["Tutup","Close","Fechar","Cerrar"],["Buat akun","Create account","Criar conta","Crear cuenta"],["Nama","Name","Nome","Nombre"],["Email","","E-mail","Correo electrónico"],["Kata sandi","Password","Senha","Contraseña"],["Daftar","Sign up","Cadastrar","Registrarse"],
+["Lupa kata sandi?","Forgot password?","Esqueceu a senha?","¿Olvidaste tu contraseña?"],["Sudah punya akun? Masuk","Already have an account? Log in","Já tem conta? Entre","¿Ya tienes cuenta? Inicia sesión"],["Belum punya akun? Daftar","Don’t have an account? Sign up","Não tem conta? Cadastre-se","¿No tienes cuenta? Regístrate"],
+["Isi email dulu.","Enter your email first.","Digite seu e-mail primeiro.","Escribe tu correo primero."],["Tautan reset dikirim ke email Anda.","A reset link was sent to your email.","Enviamos um link de redefinição para seu e-mail.","Enviamos un enlace de restablecimiento a tu correo."],
+["Cek email Anda untuk konfirmasi, lalu masuk.","Check your email to confirm, then log in.","Confira seu e-mail para confirmar e depois entre.","Revisa tu correo para confirmar y luego inicia sesión."],["Kata sandi baru","New password","Nova senha","Nueva contraseña"],
+["Akun pertama otomatis menjadi admin.","The first account automatically becomes admin.","A primeira conta vira admin automaticamente.","La primera cuenta se vuelve admin automáticamente."],["Masuk untuk akses akun Anda.","Log in to access your account.","Entre para acessar sua conta.","Inicia sesión para acceder a tu cuenta."],
+["Email sudah terdaftar.","This email is already registered.","Este e-mail já está cadastrado.","Este correo ya está registrado."],["Email atau kata sandi salah.","Wrong email or password.","E-mail ou senha incorretos.","Correo o contraseña incorrectos."],
+["Akun demo, disimpan di browser ini. Untuk akun sungguhan dibutuhkan server.","Demo account, stored in this browser. A real account needs a server.","Conta de demonstração, salva neste navegador. Uma conta real exige um servidor.","Cuenta de demostración, guardada en este navegador. Una cuenta real requiere un servidor."],
+["Disimpan","Saved","Salvo","Guardado"],["Dihapus dari tersimpan","Removed from saved","Removido dos salvos","Quitado de guardados"],["Anda sudah keluar","You are logged out","Você saiu","Has cerrado sesión"],["Berhasil masuk","Logged in","Login realizado","Sesión iniciada"],
+["Kata sandi diubah","Password changed","Senha alterada","Contraseña cambiada"],["Penyimpanan penuh","Storage full","Armazenamento cheio","Almacenamiento lleno"],["Gagal memuat data","Failed to load data","Falha ao carregar os dados","Error al cargar los datos"],
+["Siapkan Minecraft","Get Minecraft ready","Prepare o Minecraft","Prepara Minecraft"],["Pastikan Minecraft Bedrock sudah terpasang.","Make sure Minecraft Bedrock is installed.","Confirme que o Minecraft Bedrock está instalado.","Asegúrate de que Minecraft Bedrock esté instalado."],
+["Memeriksa file","Checking the file","Verificando o arquivo","Revisando el archivo"],["Kami memeriksa tautan file untuk Anda.","We are checking the file link for you.","Estamos verificando o link do arquivo para você.","Estamos revisando el enlace del archivo por ti."],
+["Tautan siap","Link ready","Link pronto","Enlace listo"],["Tekan tombol di bawah untuk mengunduh.","Press the button below to download.","Toque no botão abaixo para baixar.","Pulsa el botón de abajo para descargar."],
+["Tunggu","Wait","Aguarde","Espera"],["dtk","s","s","s"],["Lanjut","Continue","Continuar","Continuar"],["Unduh file","Download file","Baixar arquivo","Descargar archivo"],
+["Link download belum diisi. Tambahkan URL asli lewat Panel Admin.","The download link has not been added yet.","O link de download ainda não foi adicionado.","El enlace de descarga aún no se ha añadido."],
+["Marhaban ya Ramadhan","Welcome, Ramadan","Bem-vindo, Ramadã","Bienvenido, Ramadán"],["Ngabuburit sambil cari add-on seru.","Enjoy the wait for iftar while hunting for great add-ons.","Aproveite a espera do iftar procurando add-ons incríveis.","Disfruta la espera del iftar buscando add-ons geniales."],
+["Selamat Natal & Tahun Baru","Merry Christmas & Happy New Year","Feliz Natal e Próspero Ano Novo","Feliz Navidad y Próspero Año Nuevo"],["Hadiah terbaik: mod baru untuk Minecraft.","The best gift: new mods for Minecraft.","O melhor presente: novos mods para Minecraft.","El mejor regalo: nuevos mods para Minecraft."],
+["Happy Halloween","","Feliz Halloween","Feliz Halloween"],["Waspada, mod seram menunggu di bawah.","Beware, spooky mods await below.","Cuidado, mods assustadores esperam logo abaixo.","Cuidado, mods espeluznantes te esperan abajo."],
+["Selamat Idul Adha","Happy Eid al-Adha","Feliz Eid al-Adha","Feliz Eid al-Adha"],["Taqabbalallahu minna wa minkum.","May Allah accept it from us and from you.","Que Allah aceite de nós e de vocês.","Que Allah lo acepte de nosotros y de ustedes."]];
+const TR={en:{},pt:{},es:{}};LD.forEach(r=>["en","pt","es"].forEach((l,i)=>TR[l][r[0]]=r[i+1]||r[0]));
+const detectLang=()=>{for(const l of navigator.languages||[navigator.language||""]){const c=l.slice(0,2).toLowerCase();if(LANGS[c])return c}return"en"};
+let lang=ls.get("vyrnix-lang",null);if(!LANGS[lang])lang=detectLang();document.documentElement.lang=lang;
+const langSel=()=>`<select class="lgb" id="lg0" aria-label="Language">${Object.entries(LANGS).map(([k,n])=>`<option value="${k}" ${k===lang?"selected":""}>${n}</option>`).join("")}</select>`;
+const setLang=k=>{ls.set("vyrnix-lang",k);location.reload()};
+const trs=s=>{if(lang==="id")return s;const d=TR[lang];if(d[s])return d[s];const m=s.match(/\d+/);if(m){const k=s.replace(/\d+/,"#");if(d[k])return d[k].replace("#",m[0])}return s};
+function trAll(){if(lang==="id")return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?2:1}),L=[];let n;while(n=w.nextNode())L.push(n);
+ L.forEach(n=>{const v=n.nodeValue,k=v.trim();if(k){const r=trs(k);if(r!==k)n.nodeValue=v.replace(k,()=>r)}});
+ document.querySelectorAll("[placeholder],[aria-label]").forEach(e=>["placeholder","aria-label"].forEach(a=>{const v=e.getAttribute(a);if(v){const r=trs(v);if(r!==v)e.setAttribute(a,r)}}));
+ const p=document.title.split(" – ");if(p.length>1){const r=trs(p[0]);if(r!==p[0])document.title=r+" – "+p.slice(1).join(" – ")}}
+let rq;function startTr(){if(lang==="id")return;new MutationObserver(()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(trAll)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label"]});trAll()}
 /* ===== TEMA ===== */
 const TK="vyrnix-theme";let theme=ls.get(TK,"default");
 function fx(k){const h=$("#fx"),T=THEMES[k];h.innerHTML="";for(let i=0;i<(T.ch.length?24:0);i++){const x=document.createElement("span"),r=Math.random;x.textContent=T.ch[i%T.ch.length];x.className=T.up?"u":"";x.style.cssText=`left:${r()*100}%;font-size:${12+r()*16}px;animation-duration:${10+r()*14}s;animation-delay:${-r()*24}s;opacity:${.35+r()*.5}`;h.appendChild(x)}}
@@ -228,8 +283,8 @@ async function delImg(e,k,i){const url=k==="thumb"?e.thumb:e.shots[i],nt=k==="th
 let st={q:"",page:1,cat:""},tm,cr;
 function topbar(r){
  const mid=r==="home"?`<div class="pill"><a class="on" href="#home">${ic("home",15)}Home</a><a href="#search">${ic("search",15)}<span class="hdl">Browse</span></a></div>`:`<form class="sbox" id="tf">${ic("search",18)}<input id="tq" type="search" placeholder="Search mods…" aria-label="Cari" value="${esc(st.q)}"></form>`;
- $("#top0").innerHTML=`<div class="mid">${mid}</div><button class="prof" id="pf">${me()?esc(me().name):"Profile"}</button>`;
- $("#pf").onclick=()=>me()?location.hash="#settings":authModal();
+ $("#top0").innerHTML=`<div class="mid">${mid}</div>${langSel()}<button class="prof" id="pf">${me()?esc(me().name):"Profile"}</button>`;
+ $("#pf").onclick=()=>me()?location.hash="#settings":authModal();$("#lg0").onchange=e=>setLang(e.target.value);
  const f=$("#tf");if(f)f.onsubmit=e=>{e.preventDefault();st={q:$("#tq").value.trim(),page:1,cat:""};location.hash==="#search"?route():location.hash="#search"};
 }
 /* ===== HALAMAN ===== */
@@ -265,7 +320,7 @@ function mediaOf(it){const v=ytId(it.video),m=[];if(v)m.push({t:"v",id:v,th:"htt
 function detail(id){
  const it=items.find(i=>i.id==id);
  if(!it){app.innerHTML=`<div class="wrap"><div class="empty"><h3>Konten tidak ditemukan</h3><a class="btn" href="#search">Jelajahi mod</a></div></div>`;return}
- document.title=it.title+" – VYRNIX";const rel=items.filter(i=>i.cat===it.cat&&i.id!==it.id).slice(0,4),f=d=>new Date(d).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});
+ document.title=it.title+" – VYRNIX";const rel=items.filter(i=>i.cat===it.cat&&i.id!==it.id).slice(0,4),f=d=>new Date(d).toLocaleDateString(LOC[lang],{day:"numeric",month:"short",year:"numeric"});
  app.innerHTML=`<div class="wrap"><p style="color:var(--mut)"><a href="#home">Home</a> / <a href="#${it.cat}">${CATS[it.cat][0]}</a> / ${esc(it.title)}</p><div class="dt"><article><div class="stage" id="stg"></div><div class="shots" id="mth">${mediaOf(it).map((m,k)=>`<button class="mt${m.t==="v"?" pv":""}" data-k="${k}" aria-label="Media ${k+1}"><img src="${esc(m.t==="v"?m.th:m.src)}" alt=""></button>`).join("")}</div>
  <h1 style="font-size:32px;margin-bottom:8px">${esc(it.title)}</h1><span class="tag">${CATS[it.cat][0]}</span><div class="box" style="margin-top:16px"><h3>Deskripsi</h3><p style="margin:0">${esc(it.long||it.desc)}</p></div><div class="box"><h3>Mod details</h3><div class="kv"><span>Kategori</span>${CATS[it.cat][0]}</div><div class="kv"><span>Versi</span>${esc(it.ver)}</div>${it.file?`<div class="kv"><span>File</span>${esc(it.file)}</div>`:""}</div><div class="box"><h3>Fitur utama</h3><ul class="f">${it.feat.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></article>
  <aside class="side"><div class="box"><button class="btn" style="width:100%;font-size:16px" id="db">${ic("dl",20)}Download</button><button class="btn g" style="width:100%;margin:10px 0 12px" data-h="${it.id}">${ic("heart",18)}${saved.includes(it.id)?"Tersimpan":"Simpan"}</button>${me()&&me().admin?`<a class="btn g" style="width:100%;margin:0 0 12px" href="#admin-${it.id}">Edit konten ini</a>`:""}<div class="kv"><span>Versi</span>${esc(it.ver)}</div><div class="kv"><span>Ukuran</span>${esc(it.size)}</div><div class="kv"><span>Platform</span>${esc(it.platform)}</div><div class="kv"><span>Rilis</span>${f(it.date)}</div></div></aside></div>
@@ -284,7 +339,7 @@ function settings(){
  <p style="text-align:center;color:var(--mut);font-weight:700;font-size:12px;letter-spacing:.1em;margin:14px 0 0">FOLLOW VYRNIX</p><div class="soc">${SOCIAL.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${n}</a>`).join("")}</div><p style="text-align:center;color:var(--mut);font-size:12px">${VER}</p></div></div>`;
  $("#au").onclick=()=>{if(u){if(sb){sb.auth.signOut().then(()=>{cur=null;toast("Anda sudah keluar");route()})}else{sess=null;ls.set("vyrnix-session",null);toast("Anda sudah keluar");route()}}else authModal()};
  $("#s1").onclick=()=>location.hash="#saved";const a=$("#s2");if(a)a.onclick=()=>location.hash="#admin";
- $("#s3").onclick=()=>info("Support","Kirim pertanyaan lewat Discord atau Telegram VYRNIX. Isi tautannya di konfigurasi SOCIAL.");
+ $("#s3").onclick=()=>info("Support","Kirim pertanyaan lewat Discord atau Telegram VYRNIX.");
  $("#s4").onclick=()=>info("Privacy &amp; terms","VYRNIX menyimpan akun dan daftar simpanan hanya di browser Anda. File add-on dimiliki oleh pembuat masing-masing. VYRNIX bukan produk resmi Mojang atau Microsoft.");
 }
 /* ===== MODAL ===== */
@@ -312,7 +367,7 @@ function authModalLocal(reg){
 }
 function flow(it,i=0){
  const s=DL_STEPS[i],last=i===DL_STEPS.length-1;clearInterval(tm);
- $("#mb").innerHTML=`<h2 style="font-size:22px">${s.title}</h2><div class="steps">${DL_STEPS.map((_,k)=>`<i class="${k<=i?"d":""}"></i>`).join("")}</div><p style="color:var(--mut)">${s.text}</p><p style="margin:0;font-weight:700">${esc(it.title)} · ${esc(it.size)}</p>${last?(it.dl?`<a class="btn" style="width:100%;margin-top:16px" href="${esc(it.dl)}" target="_blank" rel="noopener noreferrer">Unduh file</a>`:`<div class="note">Link download belum diisi. Tambahkan URL asli lewat Panel Admin.</div>`):`<div class="pr"><div id="pb"></div></div><button class="btn" id="nx" disabled style="width:100%">Tunggu <span id="cd">${s.wait}</span>d</button>`}<button class="btn g" id="cl" style="width:100%;margin-top:10px">Tutup</button>`;
+ $("#mb").innerHTML=`<h2 style="font-size:22px">${s.title}</h2><div class="steps">${DL_STEPS.map((_,k)=>`<i class="${k<=i?"d":""}"></i>`).join("")}</div><p style="color:var(--mut)">${s.text}</p><p style="margin:0;font-weight:700">${esc(it.title)} · ${esc(it.size)}</p>${last?(it.dl?`<a class="btn" style="width:100%;margin-top:16px" href="${esc(it.dl)}" target="_blank" rel="noopener noreferrer">Unduh file</a>`:`<div class="note">Link download belum diisi. Tambahkan URL asli lewat Panel Admin.</div>`):`<div class="pr"><div id="pb"></div></div><button class="btn" id="nx" disabled style="width:100%">Tunggu <span id="cd">${s.wait}</span> dtk</button>`}<button class="btn g" id="cl" style="width:100%;margin-top:10px">Tutup</button>`;
  mod.classList.add("open");$("#cl").onclick=closeM;
  if(!last){let t=s.wait;const pb=$("#pb");pb.style.transitionDuration=s.wait+"s";requestAnimationFrame(()=>pb.style.width="100%");tm=setInterval(()=>{t--;$("#cd").textContent=t;if(t<=0){clearInterval(tm);const n=$("#nx");n.disabled=false;n.textContent="Lanjut";n.onclick=()=>flow(it,i+1)}},1000)}
 }
@@ -347,7 +402,7 @@ function route(){
 }
 addEventListener("hashchange",route);
 const tp=$("#top");tp.innerHTML=ic("up",20);addEventListener("scroll",()=>tp.classList.toggle("show",scrollY>500),{passive:true});tp.onclick=()=>scrollTo({top:0,behavior:"smooth"});
-applyTheme(theme);
+applyTheme(theme);startTr();
 if(sb){sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY")newPw()});app.innerHTML='<div class="wrap">'+sk(8)+'</div>';Promise.all([loadItems(),loadUser(),loadTheme()]).then(()=>{saved=saved.filter(id=>items.some(i=>i.id===id));route()})}else route();
 </script>
 </body>
