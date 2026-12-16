@@ -297,7 +297,7 @@ function home(){
  const slide=it=>`<a class="slide" href="#mod-${it.id}-${slug(it.title)}" aria-label="${esc(it.title)}"><img src="${img(it,0)}" alt=""><div class="sc"><img class="tn" src="${img(it)}" alt=""><div style="flex:1"><h2>${esc(it.title)}</h2><span class="tag">${CATS[it.cat][0]}</span></div><span class="dl">${ic("dl",26)}</span></div></a>`;
  const PH='<div class="card ph"><div class="im"></div><div class="cb"><h3>Segera hadir</h3><div class="cr"><span class="tag">Baru</span></div></div></div>';
  const row=(t,l,h)=>`<div class="sh"><h2>${t}</h2><hr><a href="#${h}">MORE ›</a><button class="ar" data-a="-1" aria-label="Kiri">${ic("l",16)}</button><button class="ar" data-a="1" aria-label="Kanan">${ic("r",16)}</button></div><div class="row">${l.length?l.map(card).join(""):PH.repeat(4)}</div>`;
- const crow=Object.entries(CATS).map(([k,[n,c]])=>row(`<span style="color:${c}">${n}</span>`,L.filter(i=>i.cat===k).slice(0,8),k)).join("");
+ const crow=Object.entries(CATS).map(([k,[n]])=>row(n,L.filter(i=>i.cat===k).slice(0,8),k)).join("");
  app.innerHTML=`<div class="wrap">${banner()}<div class="hero"><div id="sl">${slide(sl[0])}</div><div class="g4">${sm.map(card).join("")}${Array.from({length:4-sm.length},()=>'<div class="card ph"><div class="im"></div><div class="cb"><h3>Segera hadir</h3><div class="cr"><span class="tag">Baru</span></div></div></div>').join("")}</div></div>
  <div class="dots" id="dts">${sl.map((_,k)=>`<button class="${k?"":"on"}" data-k="${k}" aria-label="Slide ${k+1}"></button>`).join("")}</div>
  <div class="cats">${Object.entries(CATS).map(([k,[n,c]])=>`<a class="cp" href="#${k}" style="color:${c};border-color:${c}66">${ic(CI[k],20)}${n}</a>`).join("")}</div>
