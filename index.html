@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>VYRNIX – Minecraft Bedrock Add-ons, Texture Packs, Maps &amp; Skins</title>
-<meta name="claude:search" content="VYRNIX is a dark Minecraft Bedrock download app-style website with seasonal themes (Ramadhan, Christmas, Halloween, Eid al-Adha) switchable from the admin panel, automatic language detection (English by default, plus Indonesian, Vietnamese, Filipino, Portuguese, Spanish), with an icon sidebar, hero carousel, colored category pills and horizontal mod rows for latest, popular and each category (Add-ons, Maps, Skins, Texture Packs). Search, save favorites, log in, open detail pages and follow a multi-step download. Has draft and scheduled publishing, comments, per-language descriptions, installable as an app, shows real download counts, has a 24-hour Free Pass unlock panel on download, lets visitors report broken links, and has editable social links and a featured slider. Has an admin panel to manage add-ons, maps, skins and texture packs.">
 <meta name="description" content="VYRNIX: Add-ons, Texture Packs, Maps and Skins for Minecraft Bedrock Edition.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -151,6 +150,14 @@ form.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px}form.ad .w{grid-colu
 .tp-adl{margin:0 0 4px;color:var(--mut);font-size:9px;font-weight:700;letter-spacing:.2em}.tp-ad{margin:0 auto 14px;width:300px;max-width:100%;height:250px;overflow:hidden;border-radius:10px;background:var(--bg);border:1px solid var(--ln)}.tp-ad iframe{display:block;border:0;width:300px;max-width:100%;height:250px}
 .tp-pills{display:flex;justify-content:center}.tp-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid var(--ln);border-radius:999px;background:rgba(255,255,255,.03);color:var(--mut);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit}
 .tp-foot{padding:16px 20px 20px;border-top:1px solid color-mix(in srgb,var(--red) 40%,var(--ln));background:rgba(0,0,0,.28)}.tp-go{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px;border:0;border-radius:12px;background:var(--red);color:var(--on);font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}.tp-go[disabled]{background:var(--p2);color:var(--mut);cursor:default}
+.dt{grid-template-columns:minmax(0,1fr) 390px}
+.mfr{display:grid;grid-template-columns:minmax(0,1fr) 96px;border:1px solid var(--ln);border-radius:22px;overflow:hidden;background:#000;margin-bottom:16px}
+.mfr .stage{border:0;border-radius:0}
+.mfr #mth{display:flex;flex-direction:column;gap:6px;margin:0;padding:6px;overflow-y:auto;background:var(--bg);contain:size}
+.mfr .mt{flex:none;aspect-ratio:16/10;border-radius:10px}
+@media(max-width:760px){.mfr{grid-template-columns:1fr}.mfr #mth{flex-direction:row;overflow-x:auto;overflow-y:hidden;contain:none}.mfr .mt{width:88px}}
+.advb{margin:0 0 16px;text-align:center}.advh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;color:var(--mut);font-size:9px;font-weight:700;letter-spacing:.2em}.advh button{width:28px;height:28px;border:1px solid var(--ln);border-radius:6px;background:var(--p);color:var(--tx);cursor:pointer}.advb iframe{border:0;width:728px;max-width:100%;height:90px}
+.tp-inline{width:100%;max-height:none;margin-bottom:14px;overflow:visible}
 </style>
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("vyrnix-theme"))||"default"}catch(e){}</script>
 </head>
@@ -325,40 +332,52 @@ async function cmInit(it){const b=$("#cm");if(!b)return;let L;
  const add=(t,a)=>{const e=document.createElement(t);Object.assign(e,a);document.head.appendChild(e)};
  add("link",{rel:"manifest",href:URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:"application/manifest+json"}))});add("link",{rel:"icon",href:ico});add("meta",{name:"theme-color",content:"#0A0A0A"});
  if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}})();
-/* ===== FREE PASS 24 JAM (panel Unlock saat Download) ===== */
+/* ===== FREE PASS 24 JAM (kartu di halaman mod, ala Zxko) ===== */
 const PASS_HOURS=24,WATCH_SECONDS=6;
-const PASS_AD_HTML=""; // kode iklan 300x250 milikmu. Jika ada tag script, tulis penutupnya sebagai <\/script>
-const PASS_AD_URL="";  // opsional: Direct Link iklan yang dibuka di tab baru saat Watch Ad
+const PASS_AD_HTML=""; // banner 300x250 (dipakai di kartu bila GATEWAY kosong). Tag script ditulis <\/script>
+const PAGE_AD_HTML=""; // banner 728x90 di bawah galeri. Tag script ditulis <\/script>
 const PT={
-en:{free:"24H FREE PASS",title:"UNLOCK ALL MODS",desc:"Watch just one ad every 24 hours and every mod on VYRNIX unlocks for free for a whole day. You do not need to click the ad.",hint:"Tap the button below to start",watch:"Watch Ad",wait:"Please wait {n}s",go:"Unlock & Download",hide:"Don't show this again",ad:"ADVERTISEMENT"},
-id:{free:"AKSES GRATIS 24 JAM",title:"BUKA SEMUA MOD",desc:"Tonton satu iklan setiap 24 jam dan semua mod di VYRNIX terbuka gratis selama sehari penuh. Kamu tidak perlu mengklik iklannya.",hint:"Tekan tombol di bawah untuk mulai",watch:"Tonton Iklan",wait:"Tunggu {n} dtk",go:"Buka & Download",hide:"Jangan tampilkan lagi",ad:"IKLAN"},
-vi:{free:"VÉ MIỄN PHÍ 24H",title:"MỞ KHÓA TẤT CẢ MOD",desc:"Chỉ cần xem một quảng cáo mỗi 24 giờ, mọi mod trên VYRNIX được mở khóa miễn phí trong cả ngày. Bạn không cần nhấp vào quảng cáo.",hint:"Nhấn nút bên dưới để bắt đầu",watch:"Xem quảng cáo",wait:"Vui lòng chờ {n} giây",go:"Mở khóa & Tải xuống",hide:"Không hiện lại",ad:"QUẢNG CÁO"},
-fil:{free:"24H LIBRENG PASS",title:"I-UNLOCK ANG LAHAT NG MODS",desc:"Manood lang ng isang ad kada 24 oras at libreng mabubuksan ang lahat ng mod sa VYRNIX buong araw. Hindi mo kailangang i-click ang ad.",hint:"I-tap ang button sa ibaba para magsimula",watch:"Manood ng Ad",wait:"Maghintay ng {n}s",go:"I-unlock at I-download",hide:"Huwag nang ipakita ulit",ad:"ADVERTISEMENT"},
-pt:{free:"PASSE GRÁTIS 24H",title:"DESBLOQUEIE TODOS OS MODS",desc:"Assista a apenas um anúncio a cada 24 horas e todos os mods da VYRNIX ficam liberados de graça por um dia inteiro. Você não precisa clicar no anúncio.",hint:"Toque no botão abaixo para começar",watch:"Assistir anúncio",wait:"Aguarde {n}s",go:"Desbloquear e baixar",hide:"Não mostrar novamente",ad:"ANÚNCIO"},
-es:{free:"PASE GRATIS 24H",title:"DESBLOQUEA TODOS LOS MODS",desc:"Mira solo un anuncio cada 24 horas y todos los mods de VYRNIX se desbloquean gratis durante todo el día. No necesitas hacer clic en el anuncio.",hint:"Toca el botón de abajo para empezar",watch:"Ver anuncio",wait:"Espera {n}s",go:"Desbloquear y descargar",hide:"No mostrar de nuevo",ad:"ANUNCIO"}};
-const passOn=()=>{const t=ls.get("vyrnix-pass-ts",0);return !!t&&Date.now()-t<PASS_HOURS*36e5};
+en:{free:"24H FREE PASS",title:"UNLOCK ALL MODS",desc:"Watch just one ad every 24 hours and every mod on VYRNIX unlocks for free for a whole day. You do not need to click the ad.",hint:"Tap the button below to start",watch:"Watch Ad",wait:"Please wait {n}s",go:"Unlock & Download",hide:"Don't show this again",ad:"ADVERTISEMENT",active:"PASS ACTIVE",adesc:"All mods are unlocked for {h} more hours.",dl:"Download now"},
+id:{free:"AKSES GRATIS 24 JAM",title:"BUKA SEMUA MOD",desc:"Tonton satu iklan setiap 24 jam dan semua mod di VYRNIX terbuka gratis selama sehari penuh. Kamu tidak perlu mengklik iklannya.",hint:"Tekan tombol di bawah untuk mulai",watch:"Tonton Iklan",wait:"Tunggu {n} dtk",go:"Buka & Download",hide:"Jangan tampilkan lagi",ad:"IKLAN",active:"PASS AKTIF",adesc:"Semua mod terbuka selama {h} jam lagi.",dl:"Download sekarang"},
+vi:{free:"VÉ MIỄN PHÍ 24H",title:"MỞ KHÓA TẤT CẢ MOD",desc:"Chỉ cần xem một quảng cáo mỗi 24 giờ, mọi mod trên VYRNIX được mở khóa miễn phí trong cả ngày. Bạn không cần nhấp vào quảng cáo.",hint:"Nhấn nút bên dưới để bắt đầu",watch:"Xem quảng cáo",wait:"Vui lòng chờ {n} giây",go:"Mở khóa & Tải xuống",hide:"Không hiện lại",ad:"QUẢNG CÁO",active:"VÉ ĐANG HOẠT ĐỘNG",adesc:"Tất cả mod được mở khóa thêm {h} giờ nữa.",dl:"Tải xuống ngay"},
+fil:{free:"24H LIBRENG PASS",title:"I-UNLOCK ANG LAHAT NG MODS",desc:"Manood lang ng isang ad kada 24 oras at libreng mabubuksan ang lahat ng mod sa VYRNIX buong araw. Hindi mo kailangang i-click ang ad.",hint:"I-tap ang button sa ibaba para magsimula",watch:"Manood ng Ad",wait:"Maghintay ng {n}s",go:"I-unlock at I-download",hide:"Huwag nang ipakita ulit",ad:"ADVERTISEMENT",active:"ACTIVE ANG PASS",adesc:"Bukas ang lahat ng mod sa loob pa ng {h} oras.",dl:"I-download ngayon"},
+pt:{free:"PASSE GRÁTIS 24H",title:"DESBLOQUEIE TODOS OS MODS",desc:"Assista a apenas um anúncio a cada 24 horas e todos os mods da VYRNIX ficam liberados de graça por um dia inteiro. Você não precisa clicar no anúncio.",hint:"Toque no botão abaixo para começar",watch:"Assistir anúncio",wait:"Aguarde {n}s",go:"Desbloquear e baixar",hide:"Não mostrar novamente",ad:"ANÚNCIO",active:"PASSE ATIVO",adesc:"Todos os mods liberados por mais {h} horas.",dl:"Baixar agora"},
+es:{free:"PASE GRATIS 24H",title:"DESBLOQUEA TODOS LOS MODS",desc:"Mira solo un anuncio cada 24 horas y todos los mods de VYRNIX se desbloquean gratis durante todo el día. No necesitas hacer clic en el anuncio.",hint:"Toca el botón de abajo para empezar",watch:"Ver anuncio",wait:"Espera {n}s",go:"Desbloquear y descargar",hide:"No mostrar de nuevo",ad:"ANUNCIO",active:"PASE ACTIVO",adesc:"Todos los mods desbloqueados por {h} horas más.",dl:"Descargar ahora"}};
+const passTs=()=>+ls.get("vyrnix-pass-ts",0)||0;
+const passOn=()=>{const t=passTs();return !!t&&Date.now()-t<PASS_HOURS*36e5};
+const passHrs=()=>Math.max(1,Math.ceil((PASS_HOURS*36e5-(Date.now()-passTs()))/36e5));
 function openFile(it){countDl(it);window.open(it.dl,"_blank","noopener")}
-function startDl(it){
+const modHref=it=>location.origin+location.pathname+"#mod-"+it.id+"-"+slug(it.title);
+const gwPass=it=>gw(it)+"&return="+encodeURIComponent(modHref(it));
+function passCard(it){
+ if(!it.dl)return"";
+ const t=PT[lang]||PT.en,ring=`<div class="tp-ring"><b>${PASS_HOURS}H<i>&#9889;</i></b></div>`;
+ if(passOn())return`<div class="tp-box tp-inline"><div class="tp-body">${ring}<h3 class="tp-title">${t.active}</h3><p class="tp-desc">${t.adesc.replace("{h}",passHrs())}</p></div><div class="tp-foot"><button type="button" class="tp-go" id="tp-dl">&#8681; ${t.dl}</button></div></div>`;
+ if(ls.get("vyrnix-pass-hide",0))return`<div class="box"><button class="btn" style="width:100%;font-size:16px" id="tp-dl">${ic("dl",20)}Download</button></div>`;
+ return`<div class="tp-box tp-inline"><div class="tp-body">${ring}<div class="tp-badge"><span>&#9889;</span><span>${t.free}</span><span>&#9889;</span></div><h3 class="tp-title">${t.title}</h3><p class="tp-desc">${t.desc}</p><div id="tp-adw" hidden><div class="tp-adl">${t.ad}</div><div class="tp-ad" id="tp-ad"></div></div><p class="tp-hint">&#8595; ${t.hint} &#8595;</p><div class="tp-pills"><button type="button" class="tp-pill" id="tp-hide">&#128065; ${t.hide}</button></div></div><div class="tp-foot"><button type="button" class="tp-go" id="tp-go">&#9654; ${t.watch}</button></div></div>`}
+function passMount(it){
+ const t=PT[lang]||PT.en,g=x=>document.getElementById(x);
  const viaGate=()=>{if(GATEWAY&&it.dl){countDl(it);window.open(gw(it),"_blank","noopener");return}flow(it)};
- if(!it.dl)return flow(it);
- if(passOn())return openFile(it);
- if(ls.get("vyrnix-pass-hide",0))return viaGate();
- unlockPanel(it,viaGate)}
-function unlockPanel(it,viaGate){
- const t=PT[lang]||PT.en;let st="idle",left=0,tm=null;
- const ov=document.createElement("div");ov.className="tp-ov";
- ov.innerHTML=`<div class="tp-box" role="dialog" aria-modal="true"><button type="button" class="tp-x" aria-label="Close">&#10005;</button><div class="tp-body"><div class="tp-ring"><b>${PASS_HOURS}H<i>&#9889;</i></b></div><div class="tp-badge"><span>&#9889;</span><span>${t.free}</span><span>&#9889;</span></div><h3 class="tp-title">${t.title}</h3><p class="tp-desc">${t.desc}</p><div class="tp-adw" hidden><div class="tp-adl">${t.ad}</div><div class="tp-ad"></div></div><p class="tp-hint">&#8595; ${t.hint} &#8595;</p><div class="tp-pills"><button type="button" class="tp-pill" id="tp-hide">&#128065; ${t.hide}</button></div></div><div class="tp-foot"><button type="button" class="tp-go"></button></div></div>`;
- const q=x=>ov.querySelector(x),go=q(".tp-go"),close=()=>{clearInterval(tm);ov.remove()};
+ const dl=g("tp-dl");if(dl)dl.onclick=()=>{if(passOn())openFile(it);else viaGate()};
+ const hide=g("tp-hide");if(hide)hide.onclick=()=>{ls.set("vyrnix-pass-hide",1);detail(it.id)};
+ const go=g("tp-go");if(!go)return;
+ let st="idle",left=0,tm=0;
  const label=()=>{go.disabled=st==="watching";go.innerHTML=st==="idle"?"&#9654; "+t.watch:st==="watching"?t.wait.replace("{n}",left):t.go};
  go.onclick=()=>{
-  if(st==="ready"){ls.set("vyrnix-pass-ts",Date.now());close();openFile(it);return}
+  if(GATEWAY){location.href=gwPass(it);return} /* seperti Zxko: langsung ke halaman Worker */
+  if(st==="ready"){ls.set("vyrnix-pass-ts",Date.now());detail(it.id);openFile(it);return}
   if(st!=="idle")return;st="watching";left=WATCH_SECONDS;
-  if(PASS_AD_HTML){const f=document.createElement("iframe");f.title="Advertisement";f.scrolling="no";f.srcdoc="<body style='margin:0;overflow:hidden'>"+PASS_AD_HTML;q(".tp-ad").appendChild(f);q(".tp-adw").hidden=false}
-  if(PASS_AD_URL){try{window.open(PASS_AD_URL,"_blank","noopener")}catch(e){}}
-  label();tm=setInterval(()=>{left--;if(left>0){label();return}clearInterval(tm);st="ready";label()},1000)};
- q(".tp-x").onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
- q("#tp-hide").onclick=()=>{ls.set("vyrnix-pass-hide",1);close();viaGate()};
- label();document.body.appendChild(ov)}
+  if(PASS_AD_HTML){const f=document.createElement("iframe");f.title="Advertisement";f.scrolling="no";f.srcdoc="<body style='margin:0;overflow:hidden'>"+PASS_AD_HTML;g("tp-ad").appendChild(f);g("tp-adw").hidden=false}
+  label();tm=setInterval(()=>{left--;if(left>0){label();return}clearInterval(tm);st="ready";label()},1000)}}
+function adMount(){const b=document.querySelector(".advb");if(!b||!PAGE_AD_HTML)return;const f=document.createElement("iframe");f.title="Advertisement";f.scrolling="no";f.srcdoc="<body style='margin:0;overflow:hidden'>"+PAGE_AD_HTML;b.appendChild(f);b.querySelector("button").onclick=()=>b.remove()}
+/* Kembali dari Worker: ?vxpass=TOKEN diverifikasi ke Worker, lalu pass 24 jam diberikan */
+async function claimPass(){
+ const tk=new URLSearchParams(location.search).get("vxpass");if(!tk)return;
+ history.replaceState(null,"",location.pathname+location.hash);
+ const m=location.hash.match(/#mod-(\d+)/);if(!m||!GATEWAY)return;
+ try{const r=await fetch(GATEWAY.replace(/\/$/,"")+"/verify?t="+encodeURIComponent(tk)+"&slug=m"+m[1]),j=await r.json();
+  if(j&&j.ok){ls.set("vyrnix-pass-ts",Date.now());toast("24H Free Pass active");route();const it=items.find(i=>i.id==m[1]);if(it&&it.dl)setTimeout(()=>{countDl(it);location.href=it.dl},900);return}}catch(e){}
+ toast("Pass link is invalid or expired")}
 /* ===== DOWNLOAD, LAPORAN, SOSMED ===== */
 const countDl=it=>{const k="vyrnix-dl-"+it.id;if(ls.get(k,0)>Date.now()-864e5)return;ls.set(k,Date.now());it.downloads=(it.downloads||0)+1;if(sb)sb.rpc("inc_download",{mid:it.id}).then(()=>{});else saveI()};
 const report=async it=>{const k="vyrnix-rp-"+it.id;if(ls.get(k,0)>Date.now()-864e5){toast("Laporan sudah dikirim, terima kasih");return}
@@ -432,12 +451,12 @@ function detail(id){
  const it=items.find(i=>i.id==id);
  if(!it){app.innerHTML=`<div class="wrap"><div class="empty"><h3>Konten tidak ditemukan</h3><a class="btn" href="#search">Jelajahi mod</a></div></div>`;return}
  document.title=it.title+" – VYRNIX";const rel=items.filter(i=>i.cat===it.cat&&i.id!==it.id).slice(0,4),f=d=>new Date(d).toLocaleDateString(LOC[lang],{day:"numeric",month:"short",year:"numeric"});
- app.innerHTML=`<div class="wrap"><p style="color:var(--mut)"><a href="#home">Home</a> / <a href="#${it.cat}">${CATS[it.cat][0]}</a> / ${esc(it.title)}</p><div class="dt"><article><div class="stage" id="stg"></div><div class="shots" id="mth">${mediaOf(it).map((m,k)=>`<button class="mt${m.t==="v"?" pv":""}" data-k="${k}" aria-label="Media ${k+1}"><img src="${esc(m.t==="v"?m.th:m.src)}" alt=""></button>`).join("")}</div>
+ app.innerHTML=`<div class="wrap"><p style="color:var(--mut)"><a href="#home">Home</a> / <a href="#${it.cat}">${CATS[it.cat][0]}</a> / ${esc(it.title)}</p><div class="dt"><article><div class="mfr"><div class="stage" id="stg"></div><div class="shots" id="mth">${mediaOf(it).map((m,k)=>`<button class="mt${m.t==="v"?" pv":""}" data-k="${k}" aria-label="Media ${k+1}"><img src="${esc(m.t==="v"?m.th:m.src)}" alt=""></button>`).join("")}</div></div>${PAGE_AD_HTML?`<div class="advb"><div class="advh"><span>ADVERTISEMENT</span><button type="button" aria-label="Close">&#10005;</button></div></div>`:""}
  <h1 style="font-size:32px;margin-bottom:8px">${esc(it.title)}</h1><span class="tag">${CATS[it.cat][0]}</span><div class="box" style="margin-top:16px"><h3>Deskripsi</h3><p style="margin:0">${esc(tt(it,"long")||tt(it,"desc"))}</p></div><div class="box"><h3>Mod details</h3><div class="kv"><span>Kategori</span>${CATS[it.cat][0]}</div><div class="kv"><span>Versi</span>${esc(it.ver)}</div><div class="kv"><span>Unduhan</span>${it.downloads||0}</div>${it.file?`<div class="kv"><span>File</span>${esc(it.file)}</div>`:""}</div><div class="box"><h3>Fitur utama</h3><ul class="f">${it.feat.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="box" id="cm"></div>${(setTimeout(()=>cmInit(it),0),"")}</article>
- <aside class="side"><div class="box"><button class="btn" style="width:100%;font-size:16px" id="db">${ic("dl",20)}Download</button><button class="btn g" style="width:100%;margin:10px 0 12px" data-h="${it.id}">${ic("heart",18)}${saved.includes(it.id)?"Tersimpan":"Simpan"}</button>${me()&&me().admin?`<a class="btn g" style="width:100%;margin:0 0 12px" href="#admin-${it.id}">Edit konten ini</a>`:""}<div class="kv"><span>Versi</span>${esc(it.ver)}</div><div class="kv"><span>Ukuran</span>${esc(it.size)}</div><div class="kv"><span>Platform</span>${esc(it.platform)}</div><div class="kv"><span>Rilis</span>${f(it.date)}</div></div></aside></div>
+ <aside class="side">${passCard(it)}<div class="box"><button class="btn g" style="width:100%;margin:10px 0 12px" data-h="${it.id}">${ic("heart",18)}${saved.includes(it.id)?"Tersimpan":"Simpan"}</button>${me()&&me().admin?`<a class="btn g" style="width:100%;margin:0 0 12px" href="#admin-${it.id}">Edit konten ini</a>`:""}<div class="kv"><span>Versi</span>${esc(it.ver)}</div><div class="kv"><span>Ukuran</span>${esc(it.size)}</div><div class="kv"><span>Platform</span>${esc(it.platform)}</div><div class="kv"><span>Rilis</span>${f(it.date)}</div></div></aside></div>
  ${rel.length?`<div class="sh"><h2>Related</h2><hr></div><div class="grid">${rel.map(card).join("")}</div>`:""}</div>`;
  const md=mediaOf(it),show=k=>{const m=md[k];$("#stg").innerHTML=m.t==="v"?`<iframe src="https://www.youtube-nocookie.com/embed/${m.id}" title="Video ${esc(it.title)}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<img src="${esc(m.src)}" alt="${esc(it.title)}">`;document.querySelectorAll("#mth .mt").forEach((b,j)=>b.classList.toggle("on",j===k))};
- document.querySelectorAll("#mth .mt").forEach(b=>b.onclick=()=>show(+b.dataset.k));show(0);$("#db").onclick=()=>startDl(it);
+ document.querySelectorAll("#mth .mt").forEach(b=>b.onclick=()=>show(+b.dataset.k));show(0);passMount(it);adMount();
  const hb=document.querySelector("aside [data-h]");hb.onclick=()=>{const k=saved.includes(it.id);saved=k?saved.filter(x=>x!==it.id):[...saved,it.id];syncSave(it.id);hb.lastChild.textContent=k?"Simpan":"Tersimpan"};
  bind();
 }
@@ -515,7 +534,7 @@ function route(){applyVis();
 addEventListener("hashchange",route);
 const tp=$("#top");tp.innerHTML=ic("up",20);addEventListener("scroll",()=>tp.classList.toggle("show",scrollY>500),{passive:true});tp.onclick=()=>scrollTo({top:0,behavior:"smooth"});
 applyTheme(theme);startTr();
-if(sb){sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY")newPw()});app.innerHTML='<div class="wrap">'+sk(8)+'</div>';Promise.all([loadItems(),loadUser(),loadTheme()]).then(()=>{applyVis();saved=saved.filter(id=>items.some(i=>i.id===id));route()})}else route();
+if(sb){sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY")newPw()});app.innerHTML='<div class="wrap">'+sk(8)+'</div>';Promise.all([loadItems(),loadUser(),loadTheme()]).then(()=>{applyVis();claimPass();saved=saved.filter(id=>items.some(i=>i.id===id));route()})}else route();
 </script>
 </body>
 </html>
