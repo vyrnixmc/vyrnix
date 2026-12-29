@@ -91,6 +91,10 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 #mth{grid-template-columns:repeat(4,1fr)}
 .mt{position:relative;padding:0;border:2px solid var(--ln);border-radius:14px;overflow:hidden;background:none;cursor:pointer;aspect-ratio:16/10}.mt.on{border-color:var(--red)}.mt img{width:100%;height:100%;object-fit:cover;display:block;border:0;border-radius:0;aspect-ratio:auto}.mt.pv::after{content:"\25B6";position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.35);font-size:22px;color:#fff}
 @media(max-width:760px){#mth{grid-template-columns:repeat(3,1fr)}}
+.rt{font-size:12px;font-weight:700;color:#FACC15}
+.stars{display:flex;gap:4px;margin:4px 0 8px}.stars button{background:none;border:0;font-size:30px;line-height:1;color:#3a3a3a;cursor:pointer;padding:0 2px;transition:transform .1s,color .1s}.stars button.on{color:#FACC15}.stars:hover button{color:#FACC15}.stars button:hover~button{color:#3a3a3a}.stars button:hover{transform:scale(1.15)}
+.rtx{margin:0;color:var(--mut);font-size:13px}.rtx b{color:#fff;font-size:16px}
+.adb{margin:18px 0;text-align:center}.adb small{display:block;color:var(--mut);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}.adb-in{border-radius:14px;overflow:hidden}.adb-in.emp{border:1px dashed var(--ln);padding:18px;color:var(--mut);font-size:13px}
 .ph{opacity:.45;pointer-events:none;border:1px dashed var(--ln)}.ph .im{background:repeating-linear-gradient(45deg,var(--p),var(--p) 10px,var(--p2) 10px,var(--p2) 20px)}
 .vid{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--ln);margin-bottom:18px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .side{position:sticky;top:96px}
@@ -158,7 +162,7 @@ const DL_STEPS=[{title:"Siapkan Minecraft",text:"Pastikan Minecraft Bedrock suda
 let SOCIAL=[["Discord","#"],["Telegram","#"],["YouTube","#"],["TikTok","#"],["X","#"]]; // bisa diatur dari Panel Admin
 try{const x=JSON.parse(localStorage.getItem("vyrnix-social"));if(Array.isArray(x))SOCIAL=x}catch(e){}
 const CATS={"addons":["Add-ons","#f59e0b"],"maps":["Maps","#f97316"],"skins":["Skins","#a855f7"],"texture-packs":["Texture Packs","#22c55e"]};
-const PER=8,KEY="vyrnix-items-v2",VER="VYRNIX v1.5";
+const PER=8,KEY="vyrnix-items-v2",VER="VYRNIX v2.0";
 const THEMES={
 "default":{n:"Default",e:"🎮",c:["#0A0A0A","#121212","#EF4444"],t:"",s:"",ch:[]},
 "ramadhan":{n:"Ramadhan",e:"🌙",c:["#070B1F","#0D1330","#F5C84B"],t:"Marhaban ya Ramadhan",s:"Ngabuburit sambil cari add-on seru.",ch:["✦","🌙","⭐"]},
@@ -194,6 +198,12 @@ function art(seed,n,title){let h=7;for(const c of seed+n)h=(h*31+c.charCodeAt(0)
 const ytId=u=>{const m=String(u||"").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);return m?m[1]:""};
 const img=(it,n=0)=>n===0&&it.thumb?it.thumb:art(it.title,n,it.title);
 function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",2400)}
+/* ===== IKLAN: tempel kode dari jaringan iklan Anda. Slot kosong = tidak tampil untuk pengunjung ===== */
+const ADS={
+ head:"",                              // kode pemuat sekali saja (contoh: script AdSense)
+ slots:{home:"",browse:"",detail:""}   // home = halaman depan, browse = daftar, detail = halaman konten
+};
+if(ADS.head){try{document.head.appendChild(document.createRange().createContextualFragment(ADS.head))}catch(e){}}
 /* ===== DATA & AKUN ===== */
 /* ===== SUPABASE: isi dua nilai ini (Project Settings > API). Kosong = mode lokal. ===== */
 const SB_URL="https://dilvzpjdioxkprmqmbyg.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRpbHZ6cGpkaW94a3BybXFtYnlnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NTM3ODksImV4cCI6MjExMjMyOTc4OX0.UBMi_bCbopHYDTtXGrpLt1tNjs1ynpvXMi8IZoj7-_o";
@@ -206,15 +216,22 @@ const me=()=>sb?cur:users.find(u=>u.email===sess);
 let HAS_FEAT=false,HAS_ST=false,HAS_I18=false,ALL=[];
 const today=()=>new Date().toISOString().slice(0,10),vis=i=>i.status!=="draft"&&(!i.publish_at||i.publish_at<=today());
 function applyVis(){if(sb)items=(me()&&me().admin)?ALL:ALL.filter(vis)}
+let RS={},MY={},LR=ls.get("vyrnix-ratings",{});
+const rInfo=id=>sb?(RS[id]||{avg:0,cnt:0}):(LR[id]?{avg:LR[id],cnt:1}:{avg:0,cnt:0});
+const myRate=id=>sb?(MY[id]||0):(LR[id]||0);
+async function loadStats(){const{data}=await sb.rpc("rating_stats");RS={};(data||[]).forEach(r=>RS[r.mod_id]={avg:Number(r.avg),cnt:Number(r.cnt)})}
+const rtBadge=it=>{const r=rInfo(it.id);return r.cnt?`<span class="rt">★ ${r.avg.toFixed(1)}</span>`:""};
+const adSlot=n=>(ADS.slots[n]||(me()&&me().admin))?`<div class="adb" data-ad="${n}"><small>Iklan</small><div class="adb-in"></div></div>`:"";
+function mountAds(){document.querySelectorAll("[data-ad]").forEach(el=>{const c=ADS.slots[el.dataset.ad],box=el.querySelector(".adb-in");if(c){try{box.appendChild(document.createRange().createContextualFragment(c))}catch(e){el.remove()}}else{box.className="adb-in emp";box.textContent="Slot iklan "+el.dataset.ad+" masih kosong. Tempel kode iklan di ADS (hanya terlihat oleh admin)."}})}
 const fromRow=r=>({status:r.status||"published",publish_at:r.publish_at||"",i18n:r.i18n||{},downloads:r.downloads||0,featured:!!r.featured,id:r.id,title:r.title,cat:r.cat,ver:r.ver||"",size:r.size||"",platform:r.platform||"",desc:r.descr||"",long:r.long_desc||"",feat:r.feat||[],thumb:r.thumb_url||"",shots:r.shots||[],video:r.video||"",file:r.file_name||"",dl:r.dl||"",date:(r.created_at||"").slice(0,10)});
 const toRow=o=>({title:o.title,cat:o.cat,ver:o.ver,size:o.size,platform:o.platform,descr:o.desc,long_desc:o.long,feat:o.feat,thumb_url:o.thumb,dl:o.dl,shots:o.shots||[],video:o.video||"",file_name:o.file||"",...(HAS_FEAT?{featured:!!o.featured}:{}),...(HAS_ST?{status:o.status||"published",publish_at:o.publish_at||null}:{}),...(HAS_I18?{i18n:o.i18n||{}}:{})});
 async function loadItems(){const{data,error}=await sb.from("mods").select("*").order("created_at",{ascending:false});if(error){toast("Gagal memuat data");return}if(data.length){HAS_FEAT="featured" in data[0];HAS_ST="status" in data[0];HAS_I18="i18n" in data[0]}ALL=data.map(fromRow);applyVis()}
-async function loadUser(){const{data:{session}}=await sb.auth.getSession();cur=null;if(!session)return;const u=session.user,{data:p}=await sb.from("profiles").select("name,is_admin").eq("id",u.id).maybeSingle();cur={id:u.id,email:u.email,name:(p&&p.name)||u.email.split("@")[0],admin:!!(p&&p.is_admin)};const{data:sv}=await sb.from("saves").select("mod_id").eq("user_id",u.id);if(sv)saved=[...new Set([...saved,...sv.map(x=>x.mod_id)])]}
+async function loadUser(){const{data:{session}}=await sb.auth.getSession();cur=null;MY={};if(!session)return;const u=session.user,{data:p}=await sb.from("profiles").select("name,is_admin").eq("id",u.id).maybeSingle();cur={id:u.id,email:u.email,name:(p&&p.name)||u.email.split("@")[0],admin:!!(p&&p.is_admin)};const{data:rr}=await sb.from("ratings").select("mod_id,stars").eq("user_id",u.id);(rr||[]).forEach(x=>MY[x.mod_id]=x.stars);const{data:sv}=await sb.from("saves").select("mod_id").eq("user_id",u.id);if(sv)saved=[...new Set([...saved,...sv.map(x=>x.mod_id)])]}
 function syncSave(id){ls.set(SK,saved);if(sb&&cur){(saved.includes(id)?sb.from("saves").insert({user_id:cur.id,mod_id:id}):sb.from("saves").delete().eq("user_id",cur.id).eq("mod_id",id)).then(()=>{})}}
 async function upThumb(fl){const p=Date.now()+Math.random().toString(36).slice(2,6)+"-"+fl.name.replace(/[^a-z0-9.]+/gi,"-"),{error}=await sb.storage.from("thumbs").upload(p,fl);if(error){toast(error.message);throw error}return sb.storage.from("thumbs").getPublicUrl(p).data.publicUrl}
 const sorted=()=>[...items].sort((a,b)=>b.date.localeCompare(a.date));
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-const card=it=>`<a class="card" href="#mod-${it.id}-${slug(it.title)}"><div class="im"><img loading="lazy" src="${img(it)}" alt="${esc(it.title)}"></div><button class="hb ${saved.includes(it.id)?"on":""}" data-h="${it.id}" aria-label="Simpan">${ic("heart",16)}</button><div class="cb"><h3>${esc(it.title)}</h3><div class="cr"><span class="tag">${CATS[it.cat][0]}</span><span class="dl" aria-label="Detail">${ic("dl",20)}</span></div></div></a>`;
+const card=it=>`<a class="card" href="#mod-${it.id}-${slug(it.title)}"><div class="im"><img loading="lazy" src="${img(it)}" alt="${esc(it.title)}"></div><button class="hb ${saved.includes(it.id)?"on":""}" data-h="${it.id}" aria-label="Simpan">${ic("heart",16)}</button><div class="cb"><h3>${esc(it.title)}</h3><div class="cr"><span class="tag">${CATS[it.cat][0]}</span>${rtBadge(it)}<span class="dl" aria-label="Detail">${ic("dl",20)}</span></div></div></a>`;
 const sk=n=>`<div class="grid">${'<div class="sk"></div>'.repeat(n)}</div>`;
 /* ===== BAHASA ===== */
 const LANGS={en:"English",id:"Indonesia",vi:"Tiếng Việt",fil:"Filipino",pt:"Português",es:"Español"},LOC={en:"en-US",id:"id-ID",vi:"vi-VN",fil:"fil-PH",pt:"pt-BR",es:"es-MX"};
@@ -281,6 +298,7 @@ const LV={"Navigasi":["Điều hướng","Nabigasyon"],"Cari":["Tìm kiếm","Ha
 "Tunggu":["Chờ","Maghintay"],"dtk":["giây","seg"],"Lanjut":["Tiếp tục","Magpatuloy"],"Unduh file":["Tải tệp xuống","I-download ang file"],"Laporkan link rusak":["Báo cáo liên kết hỏng","I-report ang sirang link"],"Terima kasih, laporan terkirim":["Cảm ơn, báo cáo đã được gửi","Salamat, naipadala ang report"],
 "Marhaban ya Ramadhan":["Chào mừng Ramadan","Maligayang pagdating, Ramadan"],"Selamat Natal & Tahun Baru":["Giáng sinh vui vẻ & Chúc mừng năm mới","Maligayang Pasko at Manigong Bagong Taon"],"Happy Halloween":["Halloween vui vẻ","Maligayang Halloween"],"Selamat Idul Adha":["Chúc mừng Eid al-Adha","Maligayang Eid al-Adha"],
 "Komentar (#)":["Bình luận (#)","Mga komento (#)"],"Tulis komentar…":["Viết bình luận…","Magsulat ng komento…"],"Kirim":["Gửi","Ipadala"],"Masuk untuk berkomentar":["Đăng nhập để bình luận","Mag-log in para magkomento"],"Hapus":["Xóa","Burahin"]};
+LD.push(["Rating","Rating","Avaliação","Valoración"],["Belum ada penilaian","No ratings yet","Sem avaliações ainda","Aún sin valoraciones"],["# penilaian","# ratings","# avaliações","# valoraciones"],["Rating Anda: #★","Your rating: #★","Sua avaliação: #★","Tu valoración: #★"],["Iklan","Ad","Anúncio","Anuncio"],["Terima kasih atas penilaian Anda","Thanks for your rating","Obrigado pela sua avaliação","Gracias por tu valoración"],["Masuk dulu untuk memberi rating","Log in first to rate","Entre primeiro para avaliar","Inicia sesión primero para valorar"]);
 const TR={en:{},id:{},pt:{},es:{},vi:{},fil:{}};LD.forEach(r=>{const k=r[0],en=r[1]||k;TR.en[k]=en;TR.pt[k]=r[2]||en;TR.es[k]=r[3]||en;TR.vi[k]=(LV[k]&&LV[k][0])||en;TR.fil[k]=(LV[k]&&LV[k][1])||en});
 const detectLang=()=>{for(const l of navigator.languages||[navigator.language||""]){let c=l.split("-")[0].toLowerCase();if(c==="tl")c="fil";if(c==="in")c="id";if(LANGS[c])return c}return"en"};
 let lang=ls.get("vyrnix-lang",null);if(!LANGS[lang])lang=detectLang();document.documentElement.lang=lang;
@@ -365,7 +383,7 @@ function home(){
  app.innerHTML=`<div class="wrap">${banner()}<div class="hero"><div id="sl">${slide(sl[0])}</div><div class="g4">${sm.map(card).join("")}${Array.from({length:4-sm.length},()=>'<div class="card ph"><div class="im"></div><div class="cb"><h3>Segera hadir</h3><div class="cr"><span class="tag">Baru</span></div></div></div>').join("")}</div></div>
  <div class="dots" id="dts">${sl.map((_,k)=>`<button class="${k?"":"on"}" data-k="${k}" aria-label="Slide ${k+1}"></button>`).join("")}</div>
  <div class="cats">${Object.entries(CATS).map(([k,[n,c]])=>`<a class="cp" href="#${k}" style="color:${c};border-color:${c}66">${ic(CI[k],20)}${n}</a>`).join("")}</div>
- ${row("Latest Mods",L.slice(0,8),"search")}${items.length>=6?row("Popular Downloads",pop,"search"):""}${crow}</div>`;
+ ${adSlot("home")}${row("Latest Mods",L.slice(0,8),"search")}${items.length>=6?row("Popular Downloads",pop,"search"):""}${crow}</div>`;
  const go=k=>{i=k;$("#sl").innerHTML=slide(sl[k]);document.querySelectorAll("#dts button").forEach((b,j)=>b.classList.toggle("on",j===k))};
  document.querySelectorAll("#dts button").forEach(b=>b.onclick=()=>{go(+b.dataset.k);run()});
  const run=()=>{clearInterval(cr);cr=setInterval(()=>go((i+1)%sl.length),5000)};run();
@@ -373,7 +391,7 @@ function home(){
 }
 function browse(cat){
  st.cat=cat||"";document.title=(cat?CATS[cat][0]:"Browse")+" – VYRNIX";
- app.innerHTML=`<div class="wrap"><h1 style="font-size:30px">${cat?CATS[cat][0]:"Jelajahi konten"}</h1><div class="chips">${[["search","Semua"],...Object.entries(CATS).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<a class="chip ${(cat||"search")===k?"on":""}" href="#${k}">${n}</a>`).join("")}</div><div id="res">${sk(8)}</div></div>`;
+ app.innerHTML=`<div class="wrap"><h1 style="font-size:30px">${cat?CATS[cat][0]:"Jelajahi konten"}</h1><div class="chips">${[["search","Semua"],...Object.entries(CATS).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<a class="chip ${(cat||"search")===k?"on":""}" href="#${k}">${n}</a>`).join("")}</div>${adSlot("browse")}<div id="res">${sk(8)}</div></div>`;
  const go=()=>{const q=st.q.toLowerCase(),l=sorted().filter(i=>(!cat||i.cat===cat)&&(!q||(i.title+i.desc+CATS[i.cat][0]+i.ver).toLowerCase().includes(q))),pages=Math.max(1,Math.ceil(l.length/PER));st.page=Math.min(st.page,pages);
   $("#res").innerHTML=!l.length?`<div class="empty"><h3>Tidak ada hasil</h3><p>Coba kata kunci lain atau pilih kategori berbeda.</p><button class="btn g" id="rs">Reset pencarian</button></div>`:`<div class="grid">${l.slice((st.page-1)*PER,st.page*PER).map(card).join("")}</div>${pages>1?`<div class="pg"><button ${st.page<2?"disabled":""} data-p="${st.page-1}">‹</button>${Array.from({length:pages},(_,k)=>`<button class="${k+1===st.page?"on":""}" data-p="${k+1}">${k+1}</button>`).join("")}<button ${st.page>=pages?"disabled":""} data-p="${st.page+1}">›</button></div>`:""}`;
   const rs=$("#rs");if(rs)rs.onclick=()=>{st.q="";topbar("x");go()};
@@ -382,17 +400,21 @@ function browse(cat){
 }
 function savedPg(){document.title="Tersimpan – VYRNIX";const l=items.filter(i=>saved.includes(i.id));
  app.innerHTML=`<div class="wrap"><h1 style="font-size:30px;margin-bottom:18px">Saved mods</h1>${l.length?`<div class="grid">${l.map(card).join("")}</div>`:`<div class="empty"><h3>Belum ada yang disimpan</h3><p>Tekan ikon hati pada kartu untuk menyimpan mod.</p><a class="btn" href="#search">Jelajahi mod</a></div>`}</div>`;bind()}
+function drawRate(it){const b=$("#rbox");if(!b)return;const r=rInfo(it.id),my=myRate(it.id);
+ b.innerHTML=`<h3>Rating</h3><div class="stars" role="group" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button type="button" data-s="${n}" aria-label="${n}" class="${n<=my?"on":""}">★</button>`).join("")}</div><p class="rtx">${r.cnt?`<b>${r.avg.toFixed(1)}</b> / 5 · <span>${r.cnt} penilaian</span>`:"Belum ada penilaian"}</p>${my?`<p class="rtx"><span>Rating Anda: ${my}★</span></p>`:""}`;
+ b.querySelectorAll("[data-s]").forEach(x=>x.onclick=()=>rate(it,+x.dataset.s));if(typeof trAll==="function")trAll()}
+async function rate(it,n){if(sb){if(!cur){toast("Masuk dulu untuk memberi rating");authModal();return}const r=await sb.from("ratings").upsert({mod_id:it.id,user_id:cur.id,stars:n},{onConflict:"mod_id,user_id"});if(r.error){toast(r.error.message);return}MY[it.id]=n;await loadStats()}else{LR[it.id]=n;ls.set("vyrnix-ratings",LR)}drawRate(it);toast("Terima kasih atas penilaian Anda")}
 function mediaOf(it){const v=ytId(it.video),m=[];if(v)m.push({t:"v",id:v,th:"https://img.youtube.com/vi/"+v+"/hqdefault.jpg"});m.push({t:"i",src:img(it)});(it.shots&&it.shots.length?it.shots:[1,2,3].map(n=>art(it.title,n,it.title))).forEach(x=>m.push({t:"i",src:x}));return m}
 function detail(id){
  const it=items.find(i=>i.id==id);
  if(!it){app.innerHTML=`<div class="wrap"><div class="empty"><h3>Konten tidak ditemukan</h3><a class="btn" href="#search">Jelajahi mod</a></div></div>`;return}
  document.title=it.title+" – VYRNIX";const rel=items.filter(i=>i.cat===it.cat&&i.id!==it.id).slice(0,4),f=d=>new Date(d).toLocaleDateString(LOC[lang],{day:"numeric",month:"short",year:"numeric"});
  app.innerHTML=`<div class="wrap"><p style="color:var(--mut)"><a href="#home">Home</a> / <a href="#${it.cat}">${CATS[it.cat][0]}</a> / ${esc(it.title)}</p><div class="dt"><article><div class="stage" id="stg"></div><div class="shots" id="mth">${mediaOf(it).map((m,k)=>`<button class="mt${m.t==="v"?" pv":""}" data-k="${k}" aria-label="Media ${k+1}"><img src="${esc(m.t==="v"?m.th:m.src)}" alt=""></button>`).join("")}</div>
- <h1 style="font-size:32px;margin-bottom:8px">${esc(it.title)}</h1><span class="tag">${CATS[it.cat][0]}</span><div class="box" style="margin-top:16px"><h3>Deskripsi</h3><p style="margin:0">${esc(tt(it,"long")||tt(it,"desc"))}</p></div><div class="box"><h3>Mod details</h3><div class="kv"><span>Kategori</span>${CATS[it.cat][0]}</div><div class="kv"><span>Versi</span>${esc(it.ver)}</div><div class="kv"><span>Unduhan</span>${it.downloads||0}</div>${it.file?`<div class="kv"><span>File</span>${esc(it.file)}</div>`:""}</div><div class="box"><h3>Fitur utama</h3><ul class="f">${it.feat.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="box" id="cm"></div>${(setTimeout(()=>cmInit(it),0),"")}</article>
- <aside class="side"><div class="box"><button class="btn" style="width:100%;font-size:16px" id="db">${ic("dl",20)}Download</button><button class="btn g" style="width:100%;margin:10px 0 12px" data-h="${it.id}">${ic("heart",18)}${saved.includes(it.id)?"Tersimpan":"Simpan"}</button>${me()&&me().admin?`<a class="btn g" style="width:100%;margin:0 0 12px" href="#admin-${it.id}">Edit konten ini</a>`:""}<div class="kv"><span>Versi</span>${esc(it.ver)}</div><div class="kv"><span>Ukuran</span>${esc(it.size)}</div><div class="kv"><span>Platform</span>${esc(it.platform)}</div><div class="kv"><span>Rilis</span>${f(it.date)}</div></div></aside></div>
+ <h1 style="font-size:32px;margin-bottom:8px">${esc(it.title)}</h1><span class="tag">${CATS[it.cat][0]}</span><div class="box" style="margin-top:16px"><h3>Deskripsi</h3><p style="margin:0">${esc(tt(it,"long")||tt(it,"desc"))}</p></div><div class="box"><h3>Mod details</h3><div class="kv"><span>Kategori</span>${CATS[it.cat][0]}</div><div class="kv"><span>Versi</span>${esc(it.ver)}</div><div class="kv"><span>Unduhan</span>${it.downloads||0}</div>${it.file?`<div class="kv"><span>File</span>${esc(it.file)}</div>`:""}</div><div class="box"><h3>Fitur utama</h3><ul class="f">${it.feat.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>${adSlot("detail")}<div class="box" id="cm"></div>${(setTimeout(()=>cmInit(it),0),"")}</article>
+ <aside class="side"><div class="box"><button class="btn" style="width:100%;font-size:16px" id="db">${ic("dl",20)}Download</button><button class="btn g" style="width:100%;margin:10px 0 12px" data-h="${it.id}">${ic("heart",18)}${saved.includes(it.id)?"Tersimpan":"Simpan"}</button>${me()&&me().admin?`<a class="btn g" style="width:100%;margin:0 0 12px" href="#admin-${it.id}">Edit konten ini</a>`:""}<div class="kv"><span>Versi</span>${esc(it.ver)}</div><div class="kv"><span>Ukuran</span>${esc(it.size)}</div><div class="kv"><span>Platform</span>${esc(it.platform)}</div><div class="kv"><span>Rilis</span>${f(it.date)}</div></div><div class="box" id="rbox"></div></aside></div>
  ${rel.length?`<div class="sh"><h2>Related</h2><hr></div><div class="grid">${rel.map(card).join("")}</div>`:""}</div>`;
  const md=mediaOf(it),show=k=>{const m=md[k];$("#stg").innerHTML=m.t==="v"?`<iframe src="https://www.youtube-nocookie.com/embed/${m.id}" title="Video ${esc(it.title)}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<img src="${esc(m.src)}" alt="${esc(it.title)}">`;document.querySelectorAll("#mth .mt").forEach((b,j)=>b.classList.toggle("on",j===k))};
- document.querySelectorAll("#mth .mt").forEach(b=>b.onclick=()=>show(+b.dataset.k));show(0);$("#db").onclick=()=>flow(it);
+ document.querySelectorAll("#mth .mt").forEach(b=>b.onclick=()=>show(+b.dataset.k));show(0);$("#db").onclick=()=>flow(it);drawRate(it);
  const hb=document.querySelector("aside [data-h]");hb.onclick=()=>{const k=saved.includes(it.id);saved=k?saved.filter(x=>x!==it.id):[...saved,it.id];syncSave(it.id);hb.lastChild.textContent=k?"Simpan":"Tersimpan"};
  bind();
 }
@@ -403,7 +425,7 @@ function settings(){
  <div class="lr" style="cursor:default;padding:20px"><span class="ic" style="background:var(--p2);padding:14px;border-radius:14px">${ic("user",24)}</span><span><b>${u?esc(u.name):"Guest profile"}</b><small>${u?esc(u.email)+(u.admin?" · Admin":""):"Masuk untuk membuka fitur akun."}</small></span><span class="sp"></span><button class="btn ${u?"g":""}" id="au">${u?"Keluar":"Masuk"}</button></div>
  ${row("heart","Saved mods",saved.length+" tersimpan di perangkat ini","s1")}${u&&u.admin?row("gear","Panel Admin","Kelola konten VYRNIX","s2"):""}${row("hs","Support","Hubungi tim VYRNIX","s3")}${row("doc","Privacy &amp; terms","Kebijakan penggunaan VYRNIX","s4")}
  <p style="text-align:center;color:var(--mut);font-weight:700;font-size:12px;letter-spacing:.1em;margin:14px 0 0">FOLLOW VYRNIX</p><div class="soc">${SOCIAL.filter(([,u])=>/^https?:\/\//.test(u)).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${n}</a>`).join("")}</div><p style="text-align:center;color:var(--mut);font-size:12px">${VER}</p></div></div>`;
- $("#au").onclick=()=>{if(u){if(sb){sb.auth.signOut().then(()=>{cur=null;toast("Anda sudah keluar");route()})}else{sess=null;ls.set("vyrnix-session",null);toast("Anda sudah keluar");route()}}else authModal()};
+ $("#au").onclick=()=>{if(u){if(sb){sb.auth.signOut().then(()=>{cur=null;MY={};toast("Anda sudah keluar");route()})}else{sess=null;ls.set("vyrnix-session",null);toast("Anda sudah keluar");route()}}else authModal()};
  $("#s1").onclick=()=>location.hash="#saved";const a=$("#s2");if(a)a.onclick=()=>location.hash="#admin";
  $("#s3").onclick=()=>info("Support","Kirim pertanyaan lewat Discord atau Telegram VYRNIX.");
  $("#s4").onclick=()=>info("Privacy &amp; terms","VYRNIX menyimpan akun dan daftar simpanan hanya di browser Anda. File add-on dimiliki oleh pembuat masing-masing. VYRNIX bukan produk resmi Mojang atau Microsoft.");
@@ -465,12 +487,12 @@ function route(){applyVis();
  topbar(h==="home"?"home":"x");
  if(h==="search")browse(null);else if(CATS[h])browse(h);else if(h==="saved")savedPg();else if(h==="settings")settings();
  else if(m=h.match(/^mod-(\d+)/))detail(m[1]);else if(h==="admin")admin();else if(m=h.match(/^admin-(\d+)$/))admin(m[1]);else home();
- scrollTo(0,0);
+ mountAds();scrollTo(0,0);
 }
 addEventListener("hashchange",route);
 const tp=$("#top");tp.innerHTML=ic("up",20);addEventListener("scroll",()=>tp.classList.toggle("show",scrollY>500),{passive:true});tp.onclick=()=>scrollTo({top:0,behavior:"smooth"});
 applyTheme(theme);startTr();
-if(sb){sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY")newPw()});app.innerHTML='<div class="wrap">'+sk(8)+'</div>';Promise.all([loadItems(),loadUser(),loadTheme()]).then(()=>{applyVis();saved=saved.filter(id=>items.some(i=>i.id===id));route()})}else route();
+if(sb){sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY")newPw()});app.innerHTML='<div class="wrap">'+sk(8)+'</div>';Promise.all([loadItems(),loadUser(),loadTheme(),loadStats()]).then(()=>{applyVis();saved=saved.filter(id=>items.some(i=>i.id===id));route()})}else route();
 </script>
 </body>
 </html>
