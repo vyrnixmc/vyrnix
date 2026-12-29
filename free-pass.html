@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VyrnixMC – Unlock All Mods Free Pass</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#17121f;color:#f6f2ff;font:400 15px/1.6 Outfit,system-ui,sans-serif;text-align:center}
+main{width:100%;max-width:440px}
+h1{font:700 clamp(30px,9vw,42px)/1.1 'Pixelify Sans',monospace;margin:0 0 8px}
+p{color:#bdb3d1;margin:0 0 22px}
+.blocks{animation:pop .4s;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.b{position:relative;aspect-ratio:1;background:#2a2236;border:4px solid #443759;display:grid;place-items:end center;overflow:hidden}
+.b i{position:absolute;inset:auto 0 0;height:0;transition:height .3s linear}
+.b span{position:relative;font-weight:700;padding:6px}
+.b:nth-child(1) i{background:#3f9e4d}.b:nth-child(2) i{background:#c98a12}.b:nth-child(3) i{background:#168f9c}
+.b.now{border-color:#ffd84a;animation:dig .8s infinite alternate}.b.done{border-color:#fff;animation:pop .5s}
+@keyframes dig{to{transform:translateY(-6px)}}@keyframes pop{50%{transform:scale(1.14) rotate(3deg)}}
+button{width:100%;min-height:54px;border:0;border-bottom:5px solid #9d1f36;border-radius:8px;background:#e63552;color:#fff;font:700 20px 'Pixelify Sans',monospace;cursor:pointer;transition:.2s}
+button:hover:enabled{transform:translateY(-2px);box-shadow:0 0 28px #e63552aa}button:active:enabled{transform:translateY(2px)}
+button:disabled{opacity:.5;cursor:wait}button:focus-visible{outline:3px solid #ffd84a;outline-offset:3px}
+#ok h2{font:700 28px 'Pixelify Sans',monospace;color:#7ee787;margin:0;animation:pop .7s}
+#time{font:700 40px 'Pixelify Sans',monospace;margin-bottom:12px}
+#msg{margin:14px 0 0;min-height:24px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>VyrnixMC</h1><p>Unlock All Mods Free Pass: verifikasi sekali, unduh tanpa iklan selama 24 jam.</p>
+<div class="blocks" hidden><div class="b"><i></i><span>Step 1</span></div><div class="b"><i></i><span>Step 2</span></div><div class="b"><i></i><span>Step 3</span></div></div>
+<div id="ok" hidden><h2>Verification Successful</h2><div id="time" role="timer"></div></div>
+<button id="btn" disabled>Memuat…</button>
+<p id="msg" aria-live="polite"></p>
+<a href="index.html" style="color:#bdb3d1">Kembali ke lobby</a>
+</main><script>
+const API="https://vyrnixmc.whoareyouidkx.workers.dev";
+const mod=new URLSearchParams(location.search).get("mod")||"m1";
+const $=s=>document.querySelector(s),btn=$("#btn"),msg=$("#msg"),blocks=[...document.querySelectorAll(".b")];
+let pass="",timer;
+try{pass=localStorage.getItem("vx-pass")||""}catch(e){}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function api(path,body,method="GET"){
+  const r=await fetch(API+path,{method,headers:{...(body&&{"Content-Type":"application/json"}),...(pass&&{Authorization:"Bearer "+pass})},body:body&&JSON.stringify(body)});
+  const d=await r.json().catch(()=>null);
+  if(!d)throw Error("Worker belum punya API Free Pass. Deploy worker.js terbaru.");
+  if(!r.ok)throw Error(d.error);
+  return d;
+}
+function idle(){
+  clearInterval(timer);$("#ok").hidden=true;$(".blocks").hidden=true;
+  blocks.forEach(b=>{b.className="b";b.firstChild.style.height=0});
+  btn.disabled=false;btn.textContent="Download";btn.onclick=verify;
+}
+function active(expires,now){
+  const end=Date.now()+(expires-now);
+  blocks.forEach(b=>{b.className="b done";b.firstChild.style.height="100%"});
+  $("#ok").hidden=false;btn.disabled=false;btn.textContent="Download File";btn.onclick=download;
+  const tick=()=>{
+    const s=Math.ceil((end-Date.now())/1000);
+    if(s<=0){idle();msg.textContent="Free Pass berakhir. Verifikasi lagi.";return}
+    $("#time").textContent=[s/3600,s/60%60,s%60].map(n=>String(Math.floor(n)).padStart(2,"0")).join(":");
+  };
+  clearInterval(timer);timer=setInterval(tick,1000);tick();
+}
+async function verify(){
+  btn.disabled=true;msg.textContent="";pass="";$(".blocks").hidden=false;
+  try{
+    let d=await api("/api/start",null,"POST");
+    while(d.token){
+      const b=blocks[d.step-1];b.className="b now";
+      for(let s=d.wait;s>0;s--){
+        btn.textContent=`Step ${d.step}: ${s} dtk`;
+        b.firstChild.style.height=(d.wait-s+1)/d.wait*100+"%";
+        await sleep(1000);
+      }
+      await sleep(300);
+      d=await api("/api/step",{token:d.token},"POST");
+      b.className="b done";
+    }
+    pass=d.pass;try{localStorage.setItem("vx-pass",pass)}catch(e){}
+    active(d.expires,d.now);
+  }catch(e){idle();msg.textContent=e.message}
+}
+async function download(){
+  btn.disabled=true;msg.textContent="Memeriksa akses…";
+  try{
+    const d=await api("/api/download?mod="+encodeURIComponent(mod));
+    msg.textContent="Download dimulai.";location.href=d.url;
+  }catch(e){msg.textContent=e.message}
+  btn.disabled=false;
+}
+(async()=>{
+  if(!pass){idle();return}
+  try{const d=await api("/api/status");d.active?active(d.expires,d.now):idle()}
+  catch(e){idle();msg.textContent=e.message}
+})();
+</script></body></html>
