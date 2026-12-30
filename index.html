@@ -150,7 +150,7 @@ form.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px}form.ad .w{grid-colu
 .tp-adl{margin:0 0 4px;color:var(--mut);font-size:9px;font-weight:700;letter-spacing:.2em}.tp-ad{margin:0 auto 14px;width:300px;max-width:100%;height:250px;overflow:hidden;border-radius:10px;background:var(--bg);border:1px solid var(--ln)}.tp-ad iframe{display:block;border:0;width:300px;max-width:100%;height:250px}
 .tp-pills{display:flex;justify-content:center}.tp-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid var(--ln);border-radius:999px;background:rgba(255,255,255,.03);color:var(--mut);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit}
 .tp-foot{padding:16px 20px 20px;border-top:1px solid color-mix(in srgb,var(--red) 40%,var(--ln));background:rgba(0,0,0,.28)}.tp-go{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px;border:0;border-radius:12px;background:var(--red);color:var(--on);font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}.tp-go[disabled]{background:var(--p2);color:var(--mut);cursor:default}
-@media(min-width:1001px){.dt{grid-template-columns:minmax(0,1fr) 390px}}
+.dt{grid-template-columns:minmax(0,1fr) 390px}
 .mfr{display:grid;grid-template-columns:minmax(0,1fr) 96px;border:1px solid var(--ln);border-radius:22px;overflow:hidden;background:#000;margin-bottom:16px}
 .mfr .stage{border:0;border-radius:0}
 .mfr #mth{display:flex;flex-direction:column;gap:6px;margin:0;padding:6px;overflow-y:auto;background:var(--bg);contain:size}
@@ -164,7 +164,7 @@ form.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px}form.ad .w{grid-colu
 <body>
 <aside class="rail" aria-label="Navigasi"><a class="vx hd" href="#home" aria-label="VYRNIX">V<b>X</b></a>
 <a class="ri" data-r="home" href="#home" aria-label="Home" id="r1"></a><a class="ri" data-r="search" href="#search" aria-label="Cari" id="r2"></a><a class="ri" data-r="saved" href="#saved" aria-label="Tersimpan" id="r3"></a><a class="ri" data-r="settings" href="#settings" aria-label="Pengaturan" id="r4"></a></aside>
-<div class="main"><div class="top" id="top0"></div><div class="adz" id="adTop"></div><main id="app"></main><div class="adz adz-b" id="adBot"></div></div>
+<div class="main"><div class="top" id="top0"></div><main id="app"></main></div>
 <button id="top" aria-label="Kembali ke atas"></button>
 <div class="mod" id="mod"><div class="mb" id="mb"></div></div><div id="toast"></div><div id="fx" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -350,11 +350,26 @@ function openFile(it){countDl(it);window.open(it.dl,"_blank","noopener")}
 const modHref=it=>location.origin+location.pathname+"#mod-"+it.id+"-"+slug(it.title);
 const gwPass=it=>gw(it)+"&return="+encodeURIComponent(modHref(it));
 function passCard(it){
- return`<div class="box"><button type="button" class="btn" style="width:100%;font-size:16px" id="tp-dl">${ic("dl",20)}Download</button></div>`}
+ if(!it.dl)return"";
+ const t=PT[lang]||PT.en,ring=`<div class="tp-ring"><b>${PASS_HOURS}H<i>&#9889;</i></b></div>`;
+ if(passOn())return`<div class="tp-box tp-inline"><div class="tp-body">${ring}<h3 class="tp-title">${t.active}</h3><p class="tp-desc">${t.adesc.replace("{h}",passHrs())}</p></div><div class="tp-foot"><button type="button" class="tp-go" id="tp-dl">&#8681; ${t.dl}</button></div></div>`;
+ if(ls.get("vyrnix-pass-hide",0))return`<div class="box"><button class="btn" style="width:100%;font-size:16px" id="tp-dl">${ic("dl",20)}Download</button></div>`;
+ return`<div class="tp-box tp-inline"><div class="tp-body">${ring}<div class="tp-badge"><span>&#9889;</span><span>${t.free}</span><span>&#9889;</span></div><h3 class="tp-title">${t.title}</h3><p class="tp-desc">${t.desc}</p><div id="tp-adw" hidden><div class="tp-adl">${t.ad}</div><div class="tp-ad" id="tp-ad"></div></div><p class="tp-hint">&#8595; ${t.hint} &#8595;</p><div class="tp-pills"><button type="button" class="tp-pill" id="tp-hide">&#128065; ${t.hide}</button></div></div><div class="tp-foot"><button type="button" class="tp-go" id="tp-go">&#9654; ${t.watch}</button></div></div>`}
 function passMount(it){
- const dl=document.getElementById("tp-dl");if(!dl)return;
- dl.onclick=()=>{countDl(it);location.href="free-pass.html?mod=m"+it.id}}
-function adMount(){const b=document.querySelector(".advb");if(!b||!PAGE_AD_HTML)return;if(innerWidth<760){b.remove();return}const f=document.createElement("iframe");f.title="Advertisement";f.scrolling="no";f.srcdoc="<body style='margin:0;overflow:hidden'>"+PAGE_AD_HTML;b.appendChild(f);b.querySelector("button").onclick=()=>b.remove()}
+ const t=PT[lang]||PT.en,g=x=>document.getElementById(x);
+ const viaGate=()=>{if(GATEWAY&&it.dl){countDl(it);window.open(gw(it),"_blank","noopener");return}flow(it)};
+ const dl=g("tp-dl");if(dl)dl.onclick=()=>{if(passOn())openFile(it);else viaGate()};
+ const hide=g("tp-hide");if(hide)hide.onclick=()=>{ls.set("vyrnix-pass-hide",1);detail(it.id)};
+ const go=g("tp-go");if(!go)return;
+ let st="idle",left=0,tm=0;
+ const label=()=>{go.disabled=st==="watching";go.innerHTML=st==="idle"?"&#9654; "+t.watch:st==="watching"?t.wait.replace("{n}",left):t.go};
+ go.onclick=()=>{
+  if(GATEWAY){location.href=gwPass(it);return} /* seperti Zxko: langsung ke halaman Worker */
+  if(st==="ready"){ls.set("vyrnix-pass-ts",Date.now());detail(it.id);openFile(it);return}
+  if(st!=="idle")return;st="watching";left=WATCH_SECONDS;
+  if(PASS_AD_HTML){const f=document.createElement("iframe");f.title="Advertisement";f.scrolling="no";f.srcdoc="<body style='margin:0;overflow:hidden'>"+PASS_AD_HTML;g("tp-ad").appendChild(f);g("tp-adw").hidden=false}
+  label();tm=setInterval(()=>{left--;if(left>0){label();return}clearInterval(tm);st="ready";label()},1000)}}
+function adMount(){const b=document.querySelector(".advb");if(!b||!PAGE_AD_HTML)return;const f=document.createElement("iframe");f.title="Advertisement";f.scrolling="no";f.srcdoc="<body style='margin:0;overflow:hidden'>"+PAGE_AD_HTML;b.appendChild(f);b.querySelector("button").onclick=()=>b.remove()}
 /* Kembali dari Worker: ?vxpass=TOKEN diverifikasi ke Worker, lalu pass 24 jam diberikan */
 async function claimPass(){
  const tk=new URLSearchParams(location.search).get("vxpass");if(!tk)return;
@@ -482,7 +497,7 @@ function authModalLocal(reg){
 }
 function flow(it,i=0){
  const s=DL_STEPS[i],last=i===DL_STEPS.length-1;clearInterval(tm);
- $("#mb").innerHTML=`<h2 style="font-size:22px">${s.title}</h2><div class="steps">${DL_STEPS.map((_,k)=>`<i class="${k<=i?"d":""}"></i>`).join("")}</div><p style="color:var(--mut)">${s.text}</p><p style="margin:0;font-weight:700">${esc(it.title)} · ${esc(it.size)}</p>${last?(it.dl?`<a class="btn" style="width:100%;margin-top:16px" href="${esc(it.dl)}" target="_blank" rel="noopener noreferrer">Unduh file</a>`:`<div class="note">Link download belum diisi. Tambahkan URL asli lewat Panel Admin.</div>`):`<div class="pr"><div id="pb"></div></div><button class="btn" id="nx" disabled style="width:100%">Tunggu <span id="cd">${s.wait}</span> dtk</button>`}${last?`<button class="btn g" id="rp" style="width:100%;margin-top:10px">Laporkan link rusak</button>`:""}<button class="btn g" id="cl" style="width:100%;margin-top:10px">Tutup</button>`;const dla=$("#mb a.btn");if(last)$("#cl").insertAdjacentHTML("beforebegin",'<a class="btn g" href="#home" style="width:100%;margin-top:10px">Kembali ke lobby</a>');if(dla)dla.onclick=()=>countDl(it);const rpb=$("#rp");if(rpb)rpb.onclick=()=>report(it);
+ $("#mb").innerHTML=`<h2 style="font-size:22px">${s.title}</h2><div class="steps">${DL_STEPS.map((_,k)=>`<i class="${k<=i?"d":""}"></i>`).join("")}</div><p style="color:var(--mut)">${s.text}</p><p style="margin:0;font-weight:700">${esc(it.title)} · ${esc(it.size)}</p>${last?(it.dl?`<a class="btn" style="width:100%;margin-top:16px" href="${esc(it.dl)}" target="_blank" rel="noopener noreferrer">Unduh file</a>`:`<div class="note">Link download belum diisi. Tambahkan URL asli lewat Panel Admin.</div>`):`<div class="pr"><div id="pb"></div></div><button class="btn" id="nx" disabled style="width:100%">Tunggu <span id="cd">${s.wait}</span> dtk</button>`}${last?`<button class="btn g" id="rp" style="width:100%;margin-top:10px">Laporkan link rusak</button>`:""}<button class="btn g" id="cl" style="width:100%;margin-top:10px">Tutup</button>`;const dla=$("#mb a.btn");if(dla)dla.onclick=()=>countDl(it);const rpb=$("#rp");if(rpb)rpb.onclick=()=>report(it);
  mod.classList.add("open");$("#cl").onclick=closeM;
  if(!last){let t=s.wait;const pb=$("#pb");pb.style.transitionDuration=s.wait+"s";requestAnimationFrame(()=>pb.style.width="100%");tm=setInterval(()=>{t--;$("#cd").textContent=t;if(t<=0){clearInterval(tm);const n=$("#nx");n.disabled=false;n.textContent="Lanjut";n.onclick=()=>flow(it,i+1)}},1000)}
 }
@@ -520,13 +535,6 @@ addEventListener("hashchange",route);
 const tp=$("#top");tp.innerHTML=ic("up",20);addEventListener("scroll",()=>tp.classList.toggle("show",scrollY>500),{passive:true});tp.onclick=()=>scrollTo({top:0,behavior:"smooth"});
 applyTheme(theme);startTr();
 if(sb){sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY")newPw()});app.innerHTML='<div class="wrap">'+sk(8)+'</div>';Promise.all([loadItems(),loadUser(),loadTheme()]).then(()=>{applyVis();claimPass();saved=saved.filter(id=>items.some(i=>i.id===id));route()})}else route();
-</script>
-
-<style>.adz{width:fit-content;max-width:calc(100% - 24px);margin:14px auto;padding:8px;border:1px solid var(--ln);border-radius:14px;background:var(--p);text-align:center}.adz::before{content:"IKLAN";display:block;margin-bottom:6px;color:var(--mut);font-size:9px;font-weight:700;letter-spacing:.2em}.adz iframe{display:block;border:0;max-width:100%}.adz-b{margin:28px auto 100px}</style>
-<script>
-(()=>{function add(id,code,w,h){const f=document.createElement("iframe");f.title="Iklan";f.width=w;f.height=h;f.scrolling="no";f.srcdoc="<body style='margin:0;overflow:hidden'>"+code;document.getElementById(id).appendChild(f)}
-if(innerWidth<900)add("adTop","<script>atOptions={'key':'2e04677c98f8e11df446f62556bec372','format':'iframe','height':50,'width':320,'params':{}};<\/script><script data-cfasync=\"false\" src=\"https://bellnewyork.org/22/2e04677c98f8e11df446f62556bec372\"><\/script>",320,50);else add("adTop","<script>atOptions={'key':'6c338ffb00857befd7394a9428d2072d','format':'iframe','height':90,'width':728,'params':{}};<\/script><script data-cfasync=\"false\" src=\"https://bellnewyork.org/22/6c338ffb00857befd7394a9428d2072d\"><\/script>",728,90);
-add("adBot","<script>atOptions={'key':'11007db961dfe00090302dddb652881e','format':'iframe','height':250,'width':300,'params':{}};<\/script><script data-cfasync=\"false\" src=\"https://bellnewyork.org/22/11007db961dfe00090302dddb652881e\"><\/script>",300,250);})();
 </script>
 </body>
 </html>
