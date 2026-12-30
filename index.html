@@ -158,6 +158,19 @@ form.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px}form.ad .w{grid-colu
 @media(max-width:760px){.mfr{grid-template-columns:1fr}.mfr #mth{flex-direction:row;overflow-x:auto;overflow-y:hidden;contain:none}.mfr .mt{width:88px}}
 .advb{margin:0 0 16px;text-align:center}.advh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;color:var(--mut);font-size:9px;font-weight:700;letter-spacing:.2em}.advh button{width:28px;height:28px;border:1px solid var(--ln);border-radius:6px;background:var(--p);color:var(--tx);cursor:pointer}.advb iframe{border:0;width:728px;max-width:100%;height:90px}
 .tp-inline{width:100%;max-height:none;margin-bottom:14px;overflow:visible}
+.dcard{background:var(--p);border:1px solid var(--ln);border-radius:22px;padding:20px}
+.dtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.cpill{display:inline-block;padding:9px 16px;border:1px solid color-mix(in srgb,var(--red) 55%,var(--ln));border-radius:12px;background:color-mix(in srgb,var(--red) 8%,transparent);color:var(--red);font-size:13px;font-weight:700}
+.dact{display:flex;gap:8px}.ibtn{width:42px;height:42px;border-radius:12px;border:1px solid var(--ln);background:var(--p2);color:var(--tx);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,color .2s}.ibtn:hover{border-color:var(--mut)}.ibtn.on{color:var(--red);border-color:var(--red)}.ibtn.on svg{fill:var(--red)}
+.dtitle{margin:0 0 20px;font-size:30px;line-height:1.08;text-transform:uppercase;letter-spacing:-.01em;overflow-wrap:anywhere}
+.dlbig{width:100%;min-height:56px;font-size:16px;border-radius:14px;background:var(--tx);color:var(--bg);border:0}.dlbig:hover{filter:brightness(.92)}
+.pbadge{margin-top:10px;text-align:center;font-size:12px;font-weight:600;color:var(--red)}
+.dkv{margin-top:20px;border-top:1px solid var(--ln);padding-top:6px}
+@media(min-width:1001px){.dt article>h1,.dt article>h1+.tag{display:none}}
+@media(max-width:1000px){.dtitle{display:none}}
+.advb{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:10px 12px 12px;margin:0 0 16px}
+.advb iframe{display:block;margin:0 auto;border-radius:10px}
+.tp-inline .tp-x{z-index:2}
 </style>
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("vyrnix-theme"))||"default"}catch(e){}</script>
 </head>
@@ -238,6 +251,7 @@ const sk=n=>`<div class="grid">${'<div class="sk"></div>'.repeat(n)}</div>`;
 const LANGS={en:"English",id:"Indonesia",vi:"Tiếng Việt",fil:"Filipino",pt:"Português",es:"Español"},LOC={en:"en-US",id:"id-ID",vi:"vi-VN",fil:"fil-PH",pt:"pt-BR",es:"es-MX"};
 /* baris: [teks Indonesia, English, Português, Español]; "" = sama dengan teks asal */
 const LD=[
+["Harga","Price","Preço","Precio"],["Gratis","Free","Grátis","Gratis"],["Galeri","Gallery","Galeria","Galería"],["# gambar","# images","# imagens","# imágenes"],
 ["Komentar (#)","Comments (#)","Comentários (#)","Comentarios (#)"],["Tulis komentar…","Write a comment…","Escreva um comentário…","Escribe un comentario…"],["Kirim","Send","Enviar","Enviar"],["Masuk untuk berkomentar","Log in to comment","Entre para comentar","Inicia sesión para comentar"],
 ["Tunggu sebentar sebelum berkomentar lagi","Please wait before commenting again","Aguarde antes de comentar novamente","Espera antes de volver a comentar"],["Link tidak diizinkan di komentar","Links are not allowed in comments","Links não são permitidos nos comentários","No se permiten enlaces en los comentarios"],["Hapus","Delete","Excluir","Eliminar"],
 ["Unduhan","Downloads","Downloads","Descargas"],["Laporkan link rusak","Report broken link","Reportar link quebrado","Reportar enlace roto"],["Terima kasih, laporan terkirim","Thank you, report sent","Obrigado, denúncia enviada","Gracias, reporte enviado"],
@@ -282,7 +296,7 @@ const LD=[
 ["Happy Halloween","","Feliz Halloween","Feliz Halloween"],["Waspada, mod seram menunggu di bawah.","Beware, spooky mods await below.","Cuidado, mods assustadores esperam logo abaixo.","Cuidado, mods espeluznantes te esperan abajo."],
 ["Selamat Idul Adha","Happy Eid al-Adha","Feliz Eid al-Adha","Feliz Eid al-Adha"],["Taqabbalallahu minna wa minkum.","May Allah accept it from us and from you.","Que Allah aceite de nós e de vocês.","Que Allah lo acepte de nosotros y de ustedes."]];
 /* Vietnamese & Filipino: [vi, fil]; kunci yang tidak ada otomatis memakai English */
-const LV={"Navigasi":["Điều hướng","Nabigasyon"],"Cari":["Tìm kiếm","Hanapin"],"Tersimpan":["Đã lưu","Naka-save"],"Pengaturan":["Cài đặt","Mga Setting"],"Kembali ke atas":["Lên đầu trang","Bumalik sa itaas"],"Simpan":["Lưu","I-save"],"Kiri":["Trái","Kaliwa"],"Kanan":["Phải","Kanan"],"Detail":["Chi tiết","Detalye"],"Profile":["Hồ sơ","Profile"],
+const LV={"Harga":["Giá","Presyo"],"Gratis":["Miễn phí","Libre"],"Galeri":["Thư viện ảnh","Gallery"],"# gambar":["# hình ảnh","# larawan"],"Navigasi":["Điều hướng","Nabigasyon"],"Cari":["Tìm kiếm","Hanapin"],"Tersimpan":["Đã lưu","Naka-save"],"Pengaturan":["Cài đặt","Mga Setting"],"Kembali ke atas":["Lên đầu trang","Bumalik sa itaas"],"Simpan":["Lưu","I-save"],"Kiri":["Trái","Kaliwa"],"Kanan":["Phải","Kanan"],"Detail":["Chi tiết","Detalye"],"Profile":["Hồ sơ","Profile"],
 "Home":["Trang chủ","Home"],"Browse":["Duyệt","I-browse"],"Search mods…":["Tìm mod…","Maghanap ng mod…"],"Latest Mods":["Mod mới nhất","Pinakabagong Mods"],"Popular Downloads":["Tải nhiều nhất","Pinakamaraming Download"],"MORE ›":["XEM THÊM ›","MAS MARAMI ›"],"Maps":["Bản đồ","Mga Mapa"],"Texture Packs":["Gói kết cấu","Mga Texture Pack"],
 "Belum ada konten":["Chưa có nội dung","Wala pang nilalaman"],"Segera hadir":["Sắp ra mắt","Malapit na"],"Baru":["Mới","Bago"],"Jelajahi konten":["Khám phá nội dung","Mag-explore ng content"],"Semua":["Tất cả","Lahat"],"Tidak ada hasil":["Không có kết quả","Walang resulta"],
 "Coba kata kunci lain atau pilih kategori berbeda.":["Thử từ khóa khác hoặc chọn danh mục khác.","Subukan ang ibang keyword o pumili ng ibang kategorya."],"Reset pencarian":["Đặt lại tìm kiếm","I-reset ang paghahanap"],"Saved mods":["Mod đã lưu","Mga naka-save na mod"],"Belum ada yang disimpan":["Chưa lưu gì","Wala pang naka-save"],
@@ -336,6 +350,7 @@ async function cmInit(it){const b=$("#cm");if(!b)return;let L;
 const PASS_HOURS=24,WATCH_SECONDS=6;
 const PASS_AD_HTML=""; // banner 300x250 (dipakai di kartu bila GATEWAY kosong). Tag script ditulis <\/script>
 const PAGE_AD_HTML=""; // banner 728x90 di bawah galeri. Tag script ditulis <\/script>
+const PAGE_AD2_HTML=""; // banner 728x90 di atas bagian Related
 const PT={
 en:{free:"24H FREE PASS",title:"UNLOCK ALL MODS",desc:"Watch just one ad every 24 hours and every mod on VYRNIX unlocks for free for a whole day. You do not need to click the ad.",hint:"Tap the button below to start",watch:"Watch Ad",wait:"Please wait {n}s",go:"Unlock & Download",hide:"Don't show this again",ad:"ADVERTISEMENT",active:"PASS ACTIVE",adesc:"All mods are unlocked for {h} more hours.",dl:"Download now"},
 id:{free:"AKSES GRATIS 24 JAM",title:"BUKA SEMUA MOD",desc:"Tonton satu iklan setiap 24 jam dan semua mod di VYRNIX terbuka gratis selama sehari penuh. Kamu tidak perlu mengklik iklannya.",hint:"Tekan tombol di bawah untuk mulai",watch:"Tonton Iklan",wait:"Tunggu {n} dtk",go:"Buka & Download",hide:"Jangan tampilkan lagi",ad:"IKLAN",active:"PASS AKTIF",adesc:"Semua mod terbuka selama {h} jam lagi.",dl:"Download sekarang"},
@@ -349,34 +364,41 @@ const passHrs=()=>Math.max(1,Math.ceil((PASS_HOURS*36e5-(Date.now()-passTs()))/3
 function openFile(it){countDl(it);window.open(it.dl,"_blank","noopener")}
 const modHref=it=>location.origin+location.pathname+"#mod-"+it.id+"-"+slug(it.title);
 const gwPass=it=>gw(it)+"&return="+encodeURIComponent(modHref(it));
+function panelHtml(it){
+ const t=PT[lang]||PT.en;
+ return`<div class="tp-box tp-inline"><button type="button" class="tp-x" id="tp-x" aria-label="Close">&#10005;</button><div class="tp-body"><div class="tp-ring"><b>${PASS_HOURS}H<i>&#9889;</i></b></div><div class="tp-badge"><span>&#9889;</span><span>${t.free}</span><span>&#9889;</span></div><h3 class="tp-title">${t.title}</h3><p class="tp-desc">${t.desc}</p><div id="tp-adw" hidden><div class="tp-adl">${t.ad}</div><div class="tp-ad" id="tp-ad"></div></div><p class="tp-hint">&#8595; ${t.hint} &#8595;</p><div class="tp-pills"><button type="button" class="tp-pill" id="tp-hide">&#128065; ${t.hide}</button></div></div><div class="tp-foot"><button type="button" class="tp-go" id="tp-go">&#9654; ${t.watch}</button></div></div>`}
 function passCard(it){
- if(!it.dl)return"";
- const t=PT[lang]||PT.en,ring=`<div class="tp-ring"><b>${PASS_HOURS}H<i>&#9889;</i></b></div>`;
- if(passOn())return`<div class="tp-box tp-inline"><div class="tp-body">${ring}<h3 class="tp-title">${t.active}</h3><p class="tp-desc">${t.adesc.replace("{h}",passHrs())}</p></div><div class="tp-foot"><button type="button" class="tp-go" id="tp-dl">&#8681; ${t.dl}</button></div></div>`;
- if(ls.get("vyrnix-pass-hide",0))return`<div class="box"><button class="btn" style="width:100%;font-size:16px" id="tp-dl">${ic("dl",20)}Download</button></div>`;
- return`<div class="tp-box tp-inline"><div class="tp-body">${ring}<div class="tp-badge"><span>&#9889;</span><span>${t.free}</span><span>&#9889;</span></div><h3 class="tp-title">${t.title}</h3><p class="tp-desc">${t.desc}</p><div id="tp-adw" hidden><div class="tp-adl">${t.ad}</div><div class="tp-ad" id="tp-ad"></div></div><p class="tp-hint">&#8595; ${t.hint} &#8595;</p><div class="tp-pills"><button type="button" class="tp-pill" id="tp-hide">&#128065; ${t.hide}</button></div></div><div class="tp-foot"><button type="button" class="tp-go" id="tp-go">&#9654; ${t.watch}</button></div></div>`}
+ const t=PT[lang]||PT.en;
+ return`<button type="button" class="btn dlbig" id="tp-dl">${ic("dl",20)}Download</button>${passOn()?`<div class="pbadge">&#10003; ${t.active} &middot; ${passHrs()}h</div>`:""}`}
+function renderMenu(it,panel){const m=document.getElementById("dmenu");if(!m)return;m.innerHTML=panel?panelHtml(it):passCard(it);passMount(it)}
 function passMount(it){
  const t=PT[lang]||PT.en,g=x=>document.getElementById(x);
  const viaGate=()=>{if(GATEWAY&&it.dl){countDl(it);window.open(gw(it),"_blank","noopener");return}flow(it)};
- const dl=g("tp-dl");if(dl)dl.onclick=()=>{if(passOn())openFile(it);else viaGate()};
- const hide=g("tp-hide");if(hide)hide.onclick=()=>{ls.set("vyrnix-pass-hide",1);detail(it.id)};
+ const dl=g("tp-dl");
+ if(dl)dl.onclick=()=>{ /* menu muncul di tempat yang sama, bukan pop-up */
+  if(!it.dl)return flow(it);
+  if(passOn())return openFile(it);
+  if(ls.get("vyrnix-pass-hide",0))return viaGate();
+  renderMenu(it,true)};
+ const x=g("tp-x");if(x)x.onclick=()=>renderMenu(it,false);
+ const hide=g("tp-hide");if(hide)hide.onclick=()=>{ls.set("vyrnix-pass-hide",1);renderMenu(it,false)};
  const go=g("tp-go");if(!go)return;
  let st="idle",left=0,tm=0;
  const label=()=>{go.disabled=st==="watching";go.innerHTML=st==="idle"?"&#9654; "+t.watch:st==="watching"?t.wait.replace("{n}",left):t.go};
  go.onclick=()=>{
-  if(GATEWAY){location.href=gwPass(it);return} /* seperti Zxko: langsung ke halaman Worker */
-  if(st==="ready"){ls.set("vyrnix-pass-ts",Date.now());detail(it.id);openFile(it);return}
+  if(GATEWAY){location.href=gwPass(it);return} /* Watch Ad -> Worker step 1, 2, 3 -> kembali ke sini */
+  if(st==="ready"){ls.set("vyrnix-pass-ts",Date.now());renderMenu(it,false);openFile(it);return}
   if(st!=="idle")return;st="watching";left=WATCH_SECONDS;
   if(PASS_AD_HTML){const f=document.createElement("iframe");f.title="Advertisement";f.scrolling="no";f.srcdoc="<body style='margin:0;overflow:hidden'>"+PASS_AD_HTML;g("tp-ad").appendChild(f);g("tp-adw").hidden=false}
   label();tm=setInterval(()=>{left--;if(left>0){label();return}clearInterval(tm);st="ready";label()},1000)}}
-function adMount(){const b=document.querySelector(".advb");if(!b||!PAGE_AD_HTML)return;const f=document.createElement("iframe");f.title="Advertisement";f.scrolling="no";f.srcdoc="<body style='margin:0;overflow:hidden'>"+PAGE_AD_HTML;b.appendChild(f);b.querySelector("button").onclick=()=>b.remove()}
+function adMount(){document.querySelectorAll(".advb").forEach(b=>{const code=b.dataset.s==="2"?PAGE_AD2_HTML:PAGE_AD_HTML;if(!code){b.remove();return}const f=document.createElement("iframe");f.title="Advertisement";f.scrolling="no";f.srcdoc="<body style='margin:0;overflow:hidden'>"+code;b.appendChild(f);b.querySelector("button").onclick=()=>b.remove()})}
 /* Kembali dari Worker: ?vxpass=TOKEN diverifikasi ke Worker, lalu pass 24 jam diberikan */
 async function claimPass(){
  const tk=new URLSearchParams(location.search).get("vxpass");if(!tk)return;
  history.replaceState(null,"",location.pathname+location.hash);
  const m=location.hash.match(/#mod-(\d+)/);if(!m||!GATEWAY)return;
  try{const r=await fetch(GATEWAY.replace(/\/$/,"")+"/verify?t="+encodeURIComponent(tk)+"&slug=m"+m[1]),j=await r.json();
-  if(j&&j.ok){ls.set("vyrnix-pass-ts",Date.now());toast("24H Free Pass active");route();const it=items.find(i=>i.id==m[1]);if(it&&it.dl)setTimeout(()=>{countDl(it);location.href=it.dl},900);return}}catch(e){}
+  if(j&&j.ok){ls.set("vyrnix-pass-ts",Date.now());toast("24H Free Pass active");route();return}}catch(e){}
  toast("Pass link is invalid or expired")}
 /* ===== DOWNLOAD, LAPORAN, SOSMED ===== */
 const countDl=it=>{const k="vyrnix-dl-"+it.id;if(ls.get(k,0)>Date.now()-864e5)return;ls.set(k,Date.now());it.downloads=(it.downloads||0)+1;if(sb)sb.rpc("inc_download",{mid:it.id}).then(()=>{});else saveI()};
@@ -451,13 +473,14 @@ function detail(id){
  const it=items.find(i=>i.id==id);
  if(!it){app.innerHTML=`<div class="wrap"><div class="empty"><h3>Konten tidak ditemukan</h3><a class="btn" href="#search">Jelajahi mod</a></div></div>`;return}
  document.title=it.title+" – VYRNIX";const rel=items.filter(i=>i.cat===it.cat&&i.id!==it.id).slice(0,4),f=d=>new Date(d).toLocaleDateString(LOC[lang],{day:"numeric",month:"short",year:"numeric"});
- app.innerHTML=`<div class="wrap"><p style="color:var(--mut)"><a href="#home">Home</a> / <a href="#${it.cat}">${CATS[it.cat][0]}</a> / ${esc(it.title)}</p><div class="dt"><article><div class="mfr"><div class="stage" id="stg"></div><div class="shots" id="mth">${mediaOf(it).map((m,k)=>`<button class="mt${m.t==="v"?" pv":""}" data-k="${k}" aria-label="Media ${k+1}"><img src="${esc(m.t==="v"?m.th:m.src)}" alt=""></button>`).join("")}</div></div>${PAGE_AD_HTML?`<div class="advb"><div class="advh"><span>ADVERTISEMENT</span><button type="button" aria-label="Close">&#10005;</button></div></div>`:""}
+ app.innerHTML=`<div class="wrap"><p style="color:var(--mut)"><a href="#home">Home</a> / <a href="#${it.cat}">${CATS[it.cat][0]}</a> / ${esc(it.title)}</p><div class="dt"><article><div class="mfr"><div class="stage" id="stg"></div><div class="shots" id="mth">${mediaOf(it).map((m,k)=>`<button class="mt${m.t==="v"?" pv":""}" data-k="${k}" aria-label="Media ${k+1}"><img src="${esc(m.t==="v"?m.th:m.src)}" alt=""></button>`).join("")}</div></div>${PAGE_AD_HTML?`<div class="advb" data-s="1"><div class="advh"><span>ADVERTISEMENT</span><button type="button" aria-label="Close">&#10005;</button></div></div>`:""}
  <h1 style="font-size:32px;margin-bottom:8px">${esc(it.title)}</h1><span class="tag">${CATS[it.cat][0]}</span><div class="box" style="margin-top:16px"><h3>Deskripsi</h3><p style="margin:0">${esc(tt(it,"long")||tt(it,"desc"))}</p></div><div class="box"><h3>Mod details</h3><div class="kv"><span>Kategori</span>${CATS[it.cat][0]}</div><div class="kv"><span>Versi</span>${esc(it.ver)}</div><div class="kv"><span>Unduhan</span>${it.downloads||0}</div>${it.file?`<div class="kv"><span>File</span>${esc(it.file)}</div>`:""}</div><div class="box"><h3>Fitur utama</h3><ul class="f">${it.feat.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="box" id="cm"></div>${(setTimeout(()=>cmInit(it),0),"")}</article>
- <aside class="side">${passCard(it)}<div class="box"><button class="btn g" style="width:100%;margin:10px 0 12px" data-h="${it.id}">${ic("heart",18)}${saved.includes(it.id)?"Tersimpan":"Simpan"}</button>${me()&&me().admin?`<a class="btn g" style="width:100%;margin:0 0 12px" href="#admin-${it.id}">Edit konten ini</a>`:""}<div class="kv"><span>Versi</span>${esc(it.ver)}</div><div class="kv"><span>Ukuran</span>${esc(it.size)}</div><div class="kv"><span>Platform</span>${esc(it.platform)}</div><div class="kv"><span>Rilis</span>${f(it.date)}</div></div></aside></div>
- ${rel.length?`<div class="sh"><h2>Related</h2><hr></div><div class="grid">${rel.map(card).join("")}</div>`:""}</div>`;
+ <aside class="side"><div class="dcard"><div class="dtop"><a class="cpill" href="#${it.cat}">${CATS[it.cat][0]}</a><div class="dact"><button type="button" class="ibtn${saved.includes(it.id)?" on":""}" data-h="${it.id}" aria-label="Save">${ic("heart",18)}</button><button type="button" class="ibtn" id="shr" aria-label="Share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></div></div><h1 class="dtitle">${esc(it.title)}</h1><div id="dmenu">${passCard(it)}</div><div class="dkv"><div class="kv"><span>Ukuran</span>${esc(it.size)}</div><div class="kv"><span>Versi</span>${esc(it.ver)}</div><div class="kv"><span>Harga</span>Gratis</div><div class="kv"><span>Galeri</span>${mediaOf(it).length} gambar</div><div class="kv"><span>Platform</span>${esc(it.platform)}</div><div class="kv"><span>Rilis</span>${f(it.date)}</div></div>${me()&&me().admin?`<a class="btn g" style="width:100%;margin-top:14px" href="#admin-${it.id}">Edit konten ini</a>`:""}</div></aside></div>
+ ${PAGE_AD2_HTML?`<div class="advb" data-s="2"><div class="advh"><span>ADVERTISEMENT</span><button type="button" aria-label="Close">&#10005;</button></div></div>`:""}${rel.length?`<div class="sh"><h2>Related</h2><hr></div><div class="grid">${rel.map(card).join("")}</div>`:""}</div>`;
  const md=mediaOf(it),show=k=>{const m=md[k];$("#stg").innerHTML=m.t==="v"?`<iframe src="https://www.youtube-nocookie.com/embed/${m.id}" title="Video ${esc(it.title)}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<img src="${esc(m.src)}" alt="${esc(it.title)}">`;document.querySelectorAll("#mth .mt").forEach((b,j)=>b.classList.toggle("on",j===k))};
  document.querySelectorAll("#mth .mt").forEach(b=>b.onclick=()=>show(+b.dataset.k));show(0);passMount(it);adMount();
- const hb=document.querySelector("aside [data-h]");hb.onclick=()=>{const k=saved.includes(it.id);saved=k?saved.filter(x=>x!==it.id):[...saved,it.id];syncSave(it.id);hb.lastChild.textContent=k?"Simpan":"Tersimpan"};
+ const hb=document.querySelector("aside [data-h]");hb.onclick=()=>{const k=saved.includes(it.id);saved=k?saved.filter(x=>x!==it.id):[...saved,it.id];syncSave(it.id);hb.classList.toggle("on",!k)};
+ $("#shr").onclick=async()=>{const u=modHref(it);try{if(navigator.share){await navigator.share({title:it.title,url:u});return}await navigator.clipboard.writeText(u);toast("Link copied")}catch(e){}};
  bind();
 }
 function settings(){
