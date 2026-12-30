@@ -164,7 +164,7 @@ form.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px}form.ad .w{grid-colu
 <body>
 <aside class="rail" aria-label="Navigasi"><a class="vx hd" href="#home" aria-label="VYRNIX">V<b>X</b></a>
 <a class="ri" data-r="home" href="#home" aria-label="Home" id="r1"></a><a class="ri" data-r="search" href="#search" aria-label="Cari" id="r2"></a><a class="ri" data-r="saved" href="#saved" aria-label="Tersimpan" id="r3"></a><a class="ri" data-r="settings" href="#settings" aria-label="Pengaturan" id="r4"></a></aside>
-<div class="main"><div class="top" id="top0"></div><main id="app"></main><div id="ads" style="text-align:center;padding:16px 0 96px;color:#888;font-size:10px">IKLAN</div></div>
+<div class="main"><div class="top" id="top0"></div><div class="adz" id="adTop"></div><main id="app"></main><div class="adz adz-b" id="adBot"></div></div>
 <button id="top" aria-label="Kembali ke atas"></button>
 <div class="mod" id="mod"><div class="mb" id="mb"></div></div><div id="toast"></div><div id="fx" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -335,7 +335,7 @@ async function cmInit(it){const b=$("#cm");if(!b)return;let L;
 /* ===== FREE PASS 24 JAM (kartu di halaman mod, ala Zxko) ===== */
 const PASS_HOURS=24,WATCH_SECONDS=6;
 const PASS_AD_HTML=""; // banner 300x250 (dipakai di kartu bila GATEWAY kosong). Tag script ditulis <\/script>
-const PAGE_AD_HTML="<script>atOptions={'key':'6c338ffb00857befd7394a9428d2072d','format':'iframe','height':90,'width':728,'params':{}};<\/script><script data-cfasync=\"false\" src=\"https://bellnewyork.org/22/6c338ffb00857befd7394a9428d2072d\"><\/script>"; // banner 728x90 di bawah galeri. Tag script ditulis <\/script>
+const PAGE_AD_HTML=""; // banner 728x90 di bawah galeri. Tag script ditulis <\/script>
 const PT={
 en:{free:"24H FREE PASS",title:"UNLOCK ALL MODS",desc:"Watch just one ad every 24 hours and every mod on VYRNIX unlocks for free for a whole day. You do not need to click the ad.",hint:"Tap the button below to start",watch:"Watch Ad",wait:"Please wait {n}s",go:"Unlock & Download",hide:"Don't show this again",ad:"ADVERTISEMENT",active:"PASS ACTIVE",adesc:"All mods are unlocked for {h} more hours.",dl:"Download now"},
 id:{free:"AKSES GRATIS 24 JAM",title:"BUKA SEMUA MOD",desc:"Tonton satu iklan setiap 24 jam dan semua mod di VYRNIX terbuka gratis selama sehari penuh. Kamu tidak perlu mengklik iklannya.",hint:"Tekan tombol di bawah untuk mulai",watch:"Tonton Iklan",wait:"Tunggu {n} dtk",go:"Buka & Download",hide:"Jangan tampilkan lagi",ad:"IKLAN",active:"PASS AKTIF",adesc:"Semua mod terbuka selama {h} jam lagi.",dl:"Download sekarang"},
@@ -521,11 +521,12 @@ const tp=$("#top");tp.innerHTML=ic("up",20);addEventListener("scroll",()=>tp.cla
 applyTheme(theme);startTr();
 if(sb){sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY")newPw()});app.innerHTML='<div class="wrap">'+sk(8)+'</div>';Promise.all([loadItems(),loadUser(),loadTheme()]).then(()=>{applyVis();claimPass();saved=saved.filter(id=>items.some(i=>i.id===id));route()})}else route();
 </script>
+
+<style>.adz{width:fit-content;max-width:calc(100% - 24px);margin:14px auto;padding:8px;border:1px solid var(--ln);border-radius:14px;background:var(--p);text-align:center}.adz::before{content:"IKLAN";display:block;margin-bottom:6px;color:var(--mut);font-size:9px;font-weight:700;letter-spacing:.2em}.adz iframe{display:block;border:0;max-width:100%}.adz-b{margin:28px auto 100px}</style>
 <script>
-(()=>{const box=document.getElementById("ads");
-function add(code,w,h){const f=document.createElement("iframe");f.title="Iklan";f.width=w;f.height=h;f.scrolling="no";f.style.cssText="display:block;margin:8px auto;border:0;max-width:100%";f.srcdoc="<body style='margin:0;overflow:hidden'>"+code;box.appendChild(f)}
-add("<script>atOptions={'key':'11007db961dfe00090302dddb652881e','format':'iframe','height':250,'width':300,'params':{}};<\/script><script data-cfasync=\"false\" src=\"https://bellnewyork.org/22/11007db961dfe00090302dddb652881e\"><\/script>",300,250);
-if(innerWidth<760)add("<script>atOptions={'key':'2e04677c98f8e11df446f62556bec372','format':'iframe','height':50,'width':320,'params':{}};<\/script><script data-cfasync=\"false\" src=\"https://bellnewyork.org/22/2e04677c98f8e11df446f62556bec372\"><\/script>",320,50);})();
+(()=>{function add(id,code,w,h){const f=document.createElement("iframe");f.title="Iklan";f.width=w;f.height=h;f.scrolling="no";f.srcdoc="<body style='margin:0;overflow:hidden'>"+code;document.getElementById(id).appendChild(f)}
+if(innerWidth<900)add("adTop","<script>atOptions={'key':'2e04677c98f8e11df446f62556bec372','format':'iframe','height':50,'width':320,'params':{}};<\/script><script data-cfasync=\"false\" src=\"https://bellnewyork.org/22/2e04677c98f8e11df446f62556bec372\"><\/script>",320,50);else add("adTop","<script>atOptions={'key':'6c338ffb00857befd7394a9428d2072d','format':'iframe','height':90,'width':728,'params':{}};<\/script><script data-cfasync=\"false\" src=\"https://bellnewyork.org/22/6c338ffb00857befd7394a9428d2072d\"><\/script>",728,90);
+add("adBot","<script>atOptions={'key':'11007db961dfe00090302dddb652881e','format':'iframe','height':250,'width':300,'params':{}};<\/script><script data-cfasync=\"false\" src=\"https://bellnewyork.org/22/11007db961dfe00090302dddb652881e\"><\/script>",300,250);})();
 </script>
 </body>
 </html>
