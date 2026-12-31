@@ -191,7 +191,8 @@ form.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px}form.ad .w{grid-colu
 .vxp li b,.vxp li+li b{background:#27272a;animation:vxstep 3.6s infinite}.vxp li:nth-child(2) b{animation-delay:1.2s}.vxp li:nth-child(3) b{animation-delay:2.4s}
 @keyframes vxstep{0%,32%{background:#dc2626;transform:scale(1.12);box-shadow:0 0 14px #dc2626}34%,100%{background:#27272a;transform:none;box-shadow:none}}
 .vxp-go{animation:vxpulse 1.6s infinite}@keyframes vxpulse{0%{box-shadow:0 0 0 0 rgba(220,38,38,.7)}70%,100%{box-shadow:0 0 0 12px rgba(220,38,38,0)}}
-@media(prefers-reduced-motion:reduce){.vxp li b,.vxp-go{animation:none}}
+@media(prefers-reduced-motion:reduce){.vxp li b{animation:vxcolor 3.6s infinite!important}.vxp li:nth-child(2) b{animation-delay:1.2s!important}.vxp li:nth-child(3) b{animation-delay:2.4s!important}}
+@keyframes vxcolor{0%,32%{background:#dc2626}34%,100%{background:#27272a}}
 </style>
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("vyrnix-theme"))||"default"}catch(e){}</script>
 </head>
