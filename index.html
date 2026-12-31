@@ -366,10 +366,10 @@ const modHref=it=>location.origin+location.pathname+"#mod-"+it.id+"-"+slug(it.ti
 const gwPass=it=>gw(it)+"&return="+encodeURIComponent(modHref(it));
 function panelHtml(it){
  const t=PT[lang]||PT.en;
- return`<div class="tp-box tp-inline"><button type="button" class="tp-x" id="tp-x" aria-label="Close">&#10005;</button><div class="tp-body"><div class="tp-ring"><b>${PASS_HOURS}H<i>&#9889;</i></b></div><div class="tp-badge"><span>&#9889;</span><span>${t.free}</span><span>&#9889;</span></div><h3 class="tp-title">${t.title}</h3><p class="tp-desc">${t.desc}</p><div id="tp-adw" hidden><div class="tp-adl">${t.ad}</div><div class="tp-ad" id="tp-ad"></div></div><p class="tp-hint">&#8595; ${t.hint} &#8595;</p><div class="tp-pills"><button type="button" class="tp-pill" id="tp-hide">&#128065; ${t.hide}</button></div></div><div class="tp-foot"><button type="button" class="tp-go" id="tp-go">&#9654; ${t.watch}</button></div></div>`}
+ return`<div class="tp-box tp-inline"><button type="button" class="tp-x" id="tp-x" aria-label="Close">&#10005;</button><div class="tp-body"><div class="tp-ring"><b>${PASS_HOURS}H<i>&#9889;</i></b></div><div class="tp-badge"><span>&#9889;</span><span>${t.free}</span><span>&#9889;</span></div><h3 class="tp-title">${t.title}</h3>${GATEWAY?`<ol class="tp-desc" style="text-align:left">${(lang==="id"?["Tekan Start","Tunggu di 3 halaman iklan","Kembali dan download mod apa saja"]:["Tap Start","Wait on each of 3 ad pages","Come back and download any mod"]).map(x=>`<li>${x}</li>`).join("")}</ol>`:`<p class="tp-desc">${t.desc}</p>`}<div id="tp-adw" hidden><div class="tp-adl">${t.ad}</div><div class="tp-ad" id="tp-ad"></div></div><p class="tp-hint">&#8595; ${t.hint} &#8595;</p><div class="tp-pills"><button type="button" class="tp-pill" id="tp-hide">&#128065; ${t.hide}</button></div></div><div class="tp-foot"><button type="button" class="tp-go" id="tp-go">&#9654; ${GATEWAY?"Start":t.watch}</button></div></div>`}
 function passCard(it){
  const t=PT[lang]||PT.en;
- return`<button type="button" class="btn dlbig" id="tp-dl">${ic("dl",20)}Download</button>${passOn()?`<div class="pbadge">&#10003; ${t.active} &middot; ${passHrs()}h</div>`:""}`}
+ return`<button type="button" class="btn dlbig" id="tp-dl" ${passOn()?'style="background:#16a34a;color:#fff"':""}>${ic("dl",20)}${passOn()?"&#10003; Verified &middot; Download":"Download"}</button>${passOn()?`<div class="pbadge">&#10003; ${t.active} &middot; ${passHrs()}h</div>`:""}`}
 function renderMenu(it,panel){const m=document.getElementById("dmenu");if(!m)return;m.innerHTML=panel?panelHtml(it):passCard(it);passMount(it)}
 function passMount(it){
  const t=PT[lang]||PT.en,g=x=>document.getElementById(x);
@@ -378,20 +378,20 @@ function passMount(it){
  if(dl)dl.onclick=()=>{ /* menu muncul di tempat yang sama, bukan pop-up */
   if(!it.dl)return flow(it);
   if(passOn())return openFile(it);
-  if(ls.get("vyrnix-pass-hide",0))return viaGate();
-  renderMenu(it,true)};
+  dl.disabled=true;dl.textContent="Preparing…";
+  setTimeout(()=>{if(!dl.isConnected)return;if(ls.get("vyrnix-pass-hide",0)){if(GATEWAY){location.href=gwPass(it);return}renderMenu(it,false);return flow(it)}renderMenu(it,true)},1500)};
  const x=g("tp-x");if(x)x.onclick=()=>renderMenu(it,false);
  const hide=g("tp-hide");if(hide)hide.onclick=()=>{ls.set("vyrnix-pass-hide",1);renderMenu(it,false)};
  const go=g("tp-go");if(!go)return;
  let st="idle",left=0,tm=0;
- const label=()=>{go.disabled=st==="watching";go.innerHTML=st==="idle"?"&#9654; "+t.watch:st==="watching"?t.wait.replace("{n}",left):t.go};
+ const label=()=>{if(GATEWAY)return;go.disabled=st==="watching";go.innerHTML=st==="idle"?"&#9654; "+t.watch:st==="watching"?t.wait.replace("{n}",left):t.go};
  go.onclick=()=>{
   if(GATEWAY){location.href=gwPass(it);return} /* Watch Ad -> Worker step 1, 2, 3 -> kembali ke sini */
   if(st==="ready"){ls.set("vyrnix-pass-ts",Date.now());renderMenu(it,false);openFile(it);return}
   if(st!=="idle")return;st="watching";left=WATCH_SECONDS;
   if(PASS_AD_HTML){const f=document.createElement("iframe");f.title="Advertisement";f.scrolling="no";f.srcdoc="<body style='margin:0;overflow:hidden'>"+PASS_AD_HTML;g("tp-ad").appendChild(f);g("tp-adw").hidden=false}
   label();tm=setInterval(()=>{left--;if(left>0){label();return}clearInterval(tm);st="ready";label()},1000)}}
-function adMount(){document.querySelectorAll(".advb").forEach(b=>{const code=b.dataset.s==="2"?PAGE_AD2_HTML:PAGE_AD_HTML;if(!code){b.remove();return}const f=document.createElement("iframe");f.title="Advertisement";f.scrolling="no";f.srcdoc="<body style='margin:0;overflow:hidden'>"+code;b.appendChild(f);b.querySelector("button").onclick=()=>b.remove()})}
+function adMount(){document.querySelectorAll(".advb").forEach(b=>{const code=b.dataset.s==="2"?PAGE_AD2_HTML:PAGE_AD_HTML;if(!code||passOn()){b.remove();return}const f=document.createElement("iframe");f.title="Advertisement";f.scrolling="no";f.srcdoc="<body style='margin:0;overflow:hidden'>"+code;b.appendChild(f);b.querySelector("button").onclick=()=>b.remove()})}
 /* Kembali dari Worker: ?vxpass=TOKEN diverifikasi ke Worker, lalu pass 24 jam diberikan */
 async function claimPass(){
  const tk=new URLSearchParams(location.search).get("vxpass");if(!tk)return;
@@ -557,7 +557,7 @@ function route(){applyVis();
 addEventListener("hashchange",route);
 const tp=$("#top");tp.innerHTML=ic("up",20);addEventListener("scroll",()=>tp.classList.toggle("show",scrollY>500),{passive:true});tp.onclick=()=>scrollTo({top:0,behavior:"smooth"});
 applyTheme(theme);startTr();
-if(sb){sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY")newPw()});app.innerHTML='<div class="wrap">'+sk(8)+'</div>';Promise.all([loadItems(),loadUser(),loadTheme()]).then(()=>{applyVis();claimPass();saved=saved.filter(id=>items.some(i=>i.id===id));route()})}else route();
+if(sb){sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY")newPw()});app.innerHTML='<div class="wrap">'+sk(8)+'</div>';Promise.all([loadItems(),loadUser(),loadTheme()]).then(()=>{applyVis();claimPass();saved=saved.filter(id=>items.some(i=>i.id===id));route()})}else{route();claimPass()}
 </script>
 </body>
 </html>
