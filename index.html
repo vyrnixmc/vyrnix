@@ -171,6 +171,14 @@ form.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px}form.ad .w{grid-colu
 .advb{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:10px 12px 12px;margin:0 0 16px}
 .advb iframe{display:block;margin:0 auto;border-radius:10px}
 .tp-inline .tp-x{z-index:2}
+#tp-dl{position:relative;width:100%;justify-content:center;min-height:56px;border-radius:12px;background:#fff;color:#000;font-weight:800}
+#tp-dl:before{content:"";position:absolute;left:12px;bottom:14px;width:13px;height:13px;border-radius:50%;background:#EF4444}
+#tp-dl:disabled{opacity:.75}
+.vxp{background:#000;border:1px solid #27272a;border-radius:16px;padding:24px;color:#fff;text-align:left}
+.vxp-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.vxp h3{margin:0;font:800 24px/1.3 Outfit,sans-serif}.vxp svg{flex:none;width:80px;height:70px;filter:drop-shadow(0 0 24px #dc2626)}
+.vxp ol{list-style:none;margin:0;padding:0}.vxp li{position:relative;display:flex;align-items:center;gap:12px;margin-bottom:16px;font-weight:700;font-size:15px}.vxp li b{flex:none;width:32px;height:32px;line-height:32px;text-align:center;border-radius:9px;background:#27272a}.vxp li+li b{background:#b91c1c}.vxp li+li:before{content:"";position:absolute;left:15px;top:-16px;height:16px;width:2px;background:#3f3f46}
+.vxp-hide{display:block;margin:8px 0 24px auto;background:none;border:0;color:#a1a1aa;cursor:pointer}
+.vxp-go{width:100%;min-height:56px;border:0;border-radius:12px;background:#dc2626;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
 </style>
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("vyrnix-theme"))||"default"}catch(e){}</script>
 </head>
@@ -188,7 +196,7 @@ let SOCIAL=[["Discord","#"],["Telegram","#"],["YouTube","#"],["TikTok","#"],["X"
 try{const x=JSON.parse(localStorage.getItem("vyrnix-social"));if(Array.isArray(x))SOCIAL=x}catch(e){}
 const CATS={"addons":["Add-ons","#f59e0b"],"maps":["Maps","#f97316"],"skins":["Skins","#a855f7"],"texture-packs":["Texture Packs","#22c55e"]};
 const PER=8,KEY="vyrnix-items-v2",VER="VYRNIX v1.5";
-const GATEWAY=""; // isi dengan URL Worker gateway, mis. https://dl.namakamu.workers.dev (kosong = alur download bawaan)
+const GATEWAY="https://vyrnixmc.whoareyouidkx.workers.dev"; // isi dengan URL Worker gateway, mis. https://dl.namakamu.workers.dev (kosong = alur download bawaan)
 const gw=it=>GATEWAY.replace(/\/$/,"")+"/dl/m"+it.id+"/1?name="+encodeURIComponent(it.title)+"&file="+encodeURIComponent(it.dl);
 const THEMES={
 "default":{n:"Default",e:"🎮",c:["#0A0A0A","#121212","#EF4444"],t:"",s:"",ch:[]},
@@ -365,8 +373,9 @@ function openFile(it){countDl(it);window.open(it.dl,"_blank","noopener")}
 const modHref=it=>location.origin+location.pathname+"#mod-"+it.id+"-"+slug(it.title);
 const gwPass=it=>gw(it)+"&return="+encodeURIComponent(modHref(it));
 function panelHtml(it){
- const t=PT[lang]||PT.en;
- return`<div class="tp-box tp-inline"><button type="button" class="tp-x" id="tp-x" aria-label="Close">&#10005;</button><div class="tp-body"><div class="tp-ring"><b>${PASS_HOURS}H<i>&#9889;</i></b></div><div class="tp-badge"><span>&#9889;</span><span>${t.free}</span><span>&#9889;</span></div><h3 class="tp-title">${t.title}</h3>${GATEWAY?`<ol class="tp-desc" style="text-align:left">${(lang==="id"?["Tekan Start","Tunggu di 3 halaman iklan","Kembali dan download mod apa saja"]:["Tap Start","Wait on each of 3 ad pages","Come back and download any mod"]).map(x=>`<li>${x}</li>`).join("")}</ol>`:`<p class="tp-desc">${t.desc}</p>`}<div id="tp-adw" hidden><div class="tp-adl">${t.ad}</div><div class="tp-ad" id="tp-ad"></div></div><p class="tp-hint">&#8595; ${t.hint} &#8595;</p><div class="tp-pills"><button type="button" class="tp-pill" id="tp-hide">&#128065; ${t.hide}</button></div></div><div class="tp-foot"><button type="button" class="tp-go" id="tp-go">&#9654; ${GATEWAY?"Start":t.watch}</button></div></div>`}
+ const id=lang==="id",T=id?["Semua mod, terbuka","selama 24 jam","Tekan tombol merah","Tunggu 7 detik di tiap 3 halaman iklan","Kembali dan download mod apa saja","Jangan tampilkan lagi"]:["Every mod, open","for 24 hours","Tap the red button","Wait 7 seconds on each of 3 ad pages","Come back and download any mod","Don't show again"];
+ const lock=["..wwww..","..w..w..","..w..w..",".rrrrrr.",".rrddrr.",".rrddrr.",".rrrrrr."].map((r,y)=>[...r].map((c,x)=>c==="."?"":`<rect x="${x}" y="${y}" width="1.03" height="1.03" fill="${c==="r"?"#dc2626":c==="w"?"#d6d3d1":"#450a0a"}"/>`).join("")).join("");
+ return`<div class="vxp"><div class="vxp-h"><h3>${T[0]}<br>${T[1]}</h3><svg viewBox="0 0 8 7" aria-hidden="true">${lock}</svg></div><ol>${[T[2],T[3],T[4]].map((x,i)=>`<li><b>${i+1}</b>${x}</li>`).join("")}</ol><div id="tp-adw" hidden><div id="tp-ad"></div></div><button type="button" class="vxp-hide" id="tp-hide">${T[5]}</button><button type="button" class="vxp-go" id="tp-go">&#9655; Start</button></div>`}
 function passCard(it){
  const t=PT[lang]||PT.en;
  return`<button type="button" class="btn dlbig" id="tp-dl" ${passOn()?'style="background:#16a34a;color:#fff"':""}>${ic("dl",20)}${passOn()?"&#10003; Verified &middot; Download":"Download"}</button>${passOn()?`<div class="pbadge">&#10003; ${t.active} &middot; ${passHrs()}h</div>`:""}`}
@@ -519,6 +528,7 @@ function authModalLocal(reg){
   sess=em;ls.set("vyrnix-session",em);closeM();toast("Berhasil masuk");route()};
 }
 function flow(it,i=0){
+ if(GATEWAY&&it.dl){location.href=gwPass(it);return}
  const s=DL_STEPS[i],last=i===DL_STEPS.length-1;clearInterval(tm);
  $("#mb").innerHTML=`<h2 style="font-size:22px">${s.title}</h2><div class="steps">${DL_STEPS.map((_,k)=>`<i class="${k<=i?"d":""}"></i>`).join("")}</div><p style="color:var(--mut)">${s.text}</p><p style="margin:0;font-weight:700">${esc(it.title)} · ${esc(it.size)}</p>${last?(it.dl?`<a class="btn" style="width:100%;margin-top:16px" href="${esc(it.dl)}" target="_blank" rel="noopener noreferrer">Unduh file</a>`:`<div class="note">Link download belum diisi. Tambahkan URL asli lewat Panel Admin.</div>`):`<div class="pr"><div id="pb"></div></div><button class="btn" id="nx" disabled style="width:100%">Tunggu <span id="cd">${s.wait}</span> dtk</button>`}${last?`<button class="btn g" id="rp" style="width:100%;margin-top:10px">Laporkan link rusak</button>`:""}<button class="btn g" id="cl" style="width:100%;margin-top:10px">Tutup</button>`;const dla=$("#mb a.btn");if(dla)dla.onclick=()=>countDl(it);const rpb=$("#rp");if(rpb)rpb.onclick=()=>report(it);
  mod.classList.add("open");$("#cl").onclick=closeM;
