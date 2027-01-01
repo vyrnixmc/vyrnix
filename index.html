@@ -195,6 +195,15 @@ form.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px}form.ad .w{grid-colu
 @keyframes vxcolor{0%,32%{background:#dc2626}34%,100%{background:#27272a}}
 @media(max-width:1000px){.dt{grid-template-columns:minmax(0,1fr)!important;gap:14px}.dt>article{display:contents}.dt>article>*{order:3;min-width:0}.dt>article>.mfr{order:1}.dt>:not(article){order:2;min-width:0}.dcard .dtitle{display:block}.dt>article>h1{display:none}.vxp{padding:18px}.vxp h3{font-size:20px}}
 @media(max-width:600px){.top{padding:0 10px!important;gap:8px!important}.top .mid,.top .mid *{min-width:0}.top .mid input{width:100%}#lg0{width:92px;flex:none;padding-left:8px;padding-right:4px}#pf{flex:none}}
+#tp-dl[data-ok]{overflow:hidden;isolation:isolate;color:#fff!important;border:1px solid rgba(255,255,255,.14)!important;background:linear-gradient(120deg,#17090b,#7f1420 55%,#17090b)!important;background-size:220% 100%!important;letter-spacing:.02em;animation:vxflow 5s ease-in-out infinite,vxin .6s cubic-bezier(.2,1.4,.4,1)!important}
+#tp-dl[data-ok]:before{display:none}
+#tp-dl[data-ok]:after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);pointer-events:none;animation:vxshine 2.8s ease-in-out infinite!important}
+#tp-dl[data-ok] svg{animation:vxdrop 1.6s ease-in-out infinite!important}
+.pbadge{color:#d4d4d8!important;font-weight:600;letter-spacing:.08em}
+@keyframes vxflow{50%{background-position:100% 0;box-shadow:0 6px 24px rgba(220,38,38,.35)}}
+@keyframes vxshine{0%{left:-40%}60%,100%{left:130%}}
+@keyframes vxin{from{transform:scale(.92);opacity:0}}
+@keyframes vxdrop{50%{transform:translateY(3px)}}
 </style>
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("vyrnix-theme"))||"default"}catch(e){}</script>
 </head>
@@ -395,7 +404,7 @@ function panelHtml(it){
  return`<div class="vxp"><div class="vxp-h"><h3>${T[0]}<br>${T[1]}</h3><svg viewBox="0 0 8 7" aria-hidden="true">${lock}</svg></div><ol>${[T[2],T[3],T[4]].map((x,i)=>`<li><b>${i+1}</b>${x}</li>`).join("")}</ol><div id="tp-adw" hidden><div id="tp-ad"></div></div><button type="button" class="vxp-hide" id="tp-hide">${T[5]}</button><button type="button" class="vxp-go" id="tp-go">&#9655; Start</button></div>`}
 function passCard(it){
  const t=PT[lang]||PT.en;
- return`<button type="button" class="btn dlbig" id="tp-dl" ${passOn()?'style="background:#16a34a;color:#fff"':""}>${ic("dl",20)}${passOn()?"&#10003; Verified &middot; Download":"Download"}</button>${passOn()?`<div class="pbadge">&#10003; ${t.active} &middot; ${passHrs()}h</div>`:""}`}
+ return`<button type="button" class="btn dlbig" id="tp-dl" ${passOn()?'data-ok':""}>${ic("dl",20)}${passOn()?"&#10003; Verified &middot; Download":"Download"}</button>${passOn()?`<div class="pbadge">&#10003; ${t.active} &middot; ${passHrs()}h</div>`:""}`}
 function renderMenu(it,panel){const m=document.getElementById("dmenu");if(!m)return;m.innerHTML=panel?panelHtml(it):passCard(it);passMount(it)}
 function passMount(it){
  const t=PT[lang]||PT.en,g=x=>document.getElementById(x);
